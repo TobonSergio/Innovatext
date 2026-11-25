@@ -12,7 +12,11 @@
   border: var(--line-heavy) solid var(--ink);
   border-radius: var(--r-sign);
   background: var(--paint-white);
-  box-shadow: var(--filete);
+  /* Filete: two inset rings. Written here (not as a :root token) so each
+     sign's own --filete-color is the one that resolves. */
+  box-shadow:
+    inset 0 0 0 6px var(--paint-white),
+    inset 0 0 0 8px var(--filete-color, var(--paint-red));
   color: var(--text-2);
 }
 
@@ -159,7 +163,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
-  padding: 2px var(--sp-2);
+  padding: 3px 10px;
   border: 1.5px solid currentColor;
   border-radius: var(--r-plaque);
   font-size: var(--fs-xs);

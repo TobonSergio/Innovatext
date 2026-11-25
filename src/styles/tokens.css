@@ -101,8 +101,8 @@
   --r-sign: 10px;
   --r-plaque: 6px;
   --r-pill: 999px;
-  /* Filete: the thin painted inner border of a sign, drawn as two inset rings */
-  --filete: inset 0 0 0 6px var(--paint-white), inset 0 0 0 8px var(--filete-color, var(--paint-red));
+  /* Filete (the thin painted inner border of a sign) lives on .sign in
+     components.css; set --filete-color on an instance to recolor it. */
 
   /* ---- Motion (Emil Kowalski's curves) ---- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* responses, enters */

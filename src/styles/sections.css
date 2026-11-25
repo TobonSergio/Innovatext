@@ -1309,7 +1309,11 @@
   outline: none;
 }
 
-.form-success h3 {
+/* The stamp sits beside the words it confirms, not boxed above them */
+.form-success__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
   font-family: var(--font-sign);
   font-size: var(--fs-sign-sm);
   font-weight: 400;
@@ -1323,19 +1327,21 @@
 
 .form-success__icon {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 44px;
+  height: 44px;
   border: var(--line-heavy) solid var(--ink);
-  border-radius: var(--r-plaque);
+  border-radius: 50%;
   background: var(--paint-yellow);
   color: var(--ink);
+  text-shadow: none;
 }
 
 .form-success__icon .icon {
-  width: 32px;
-  height: 32px;
-  stroke-width: 3;
+  width: 24px;
+  height: 24px;
+  stroke-width: 3.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
