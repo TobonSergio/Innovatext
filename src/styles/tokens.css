@@ -20,6 +20,8 @@
   --paint-white: #ffffff;
   --paint-wall: #f4f4f0;      /* plain whitewashed wall for reading sections */
   --ink: #000000;             /* keylines, block shadows, primary text */
+  --rule: #d6d6cf;            /* hairlines inside miniature examples */
+  --rule-strong: #a8a89f;
 
   /* ---- Text ---- */
   --text: #000000;

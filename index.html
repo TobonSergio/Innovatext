@@ -8,7 +8,7 @@
       name="description"
       content="Innovatex diseña y construye páginas web, aplicaciones móviles para iOS y Android, y software a la medida para empresas y emprendedores de cualquier sector."
     />
-    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="theme-color" content="#1d3fbf" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Plain <link> tags so styles load under any server (Vite, Live Server, file://). -->
     <link rel="stylesheet" href="./src/styles/fonts.css" />
@@ -17,12 +17,12 @@
     <link rel="stylesheet" href="./src/styles/components.css" />
     <link rel="stylesheet" href="./src/styles/sections.css" />
     <script>
-      // Enable entrance styles only with JS, and never leave content hidden
-      // if the main bundle fails to load.
+      // Enable the one entrance moment only with JS, and never leave
+      // content hidden if the main bundle fails to load.
       document.documentElement.classList.add("js");
       setTimeout(function () {
         document.documentElement.classList.add("is-ready");
-      }, 1500);
+      }, 1200);
     </script>
     <script type="module" src="./src/main.js"></script>
   </head>
@@ -30,10 +30,9 @@
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <!-- SVG icon sprite (one stroke style for the whole page) -->
+    <!-- SVG icon sprite (one stroke weight for the whole page) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
-        <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
         <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
         <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
         <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
@@ -64,14 +63,7 @@
     <!-- ============ Header ============ -->
     <header class="site-header" data-header>
       <div class="container site-header__inner">
-        <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">
-          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#0f172a"/>
-            <path d="M10 9.5v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-            <path d="m15.5 12 7 8.5M22.5 12l-7 8.5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          Innovatex
-        </a>
+        <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">Innovatex</a>
 
         <nav class="nav" aria-label="Principal">
           <ul class="nav__list">
@@ -111,52 +103,48 @@
     </div>
 
     <main id="contenido">
-      <!-- ============ Hero ============ -->
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <p class="hero__kicker" data-enter>
-              <span class="hero__kicker-dot" aria-hidden="true"></span>
-              Desarrollo web, móvil y software a la medida
-            </p>
-            <h1 class="hero__title" id="hero-title" data-enter>
-              Diseñamos y construimos la web, la app o el sistema que tu negocio necesita.
-            </h1>
-            <p class="hero__lead" data-enter>
-              Somos un equipo de desarrolladores que convierte ideas y procesos en
-              productos digitales que funcionan: sitios que atraen clientes, apps que la
-              gente usa y sistemas que ordenan tu operación. Con código limpio y avances
-              que puedes probar cada semana.
-            </p>
-            <div class="hero__actions" data-enter>
-              <a class="btn btn--primary btn--lg" href="#contacto">Solicitar cotización</a>
-              <a class="btn btn--secondary btn--lg" href="#servicios">Ver servicios</a>
-            </div>
-            <ul class="hero__assurances" data-enter>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Respuesta en menos de 24 horas</li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Primera consulta sin costo</li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Avances cada semana</li>
-            </ul>
-          </div>
+      <!-- ============ Hero: the shop sign ============ -->
+      <section class="hero wall wall--cobalt" id="inicio" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero__sign sign">
+            <div class="hero__copy">
+              <h1 class="hero__title" id="hero-title">
+                <span class="hero__name" data-paint>Innovatex</span>
+                <span class="hero__promise">Diseñamos y construimos la web, la app o el sistema que tu negocio necesita.</span>
+              </h1>
+              <p class="hero__lead">
+                Somos un equipo de desarrolladores que convierte ideas y procesos en
+                productos digitales que funcionan: sitios que atraen clientes, apps que la
+                gente usa y sistemas que ordenan tu operación. Con código limpio y avances
+                que puedes probar cada semana.
+              </p>
 
-          <!-- Product mockup: one window, three kinds of product -->
-          <div class="hero__visual" data-enter>
-            <div class="mockup" data-mockup>
-              <div class="mockup__bar">
-                <div class="mockup__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="mockup__tabs" role="tablist" aria-label="Ejemplos de lo que construimos">
-                  <button class="mockup__tab" role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web" type="button">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg>Web
+              <div class="picker">
+                <p class="picker__label" id="picker-label">¿Qué necesitas construir?</p>
+                <div class="picker__options" role="tablist" aria-labelledby="picker-label" data-mockup-tabs>
+                  <button class="plaque plaque--web" role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web" type="button" data-pick="web">
+                    <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                    <span>Web</span>
                   </button>
-                  <button class="mockup__tab" role="tab" id="tab-app" aria-selected="false" aria-controls="panel-app" tabindex="-1" type="button">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>App
+                  <button class="plaque plaque--app" role="tab" id="tab-app" aria-selected="false" aria-controls="panel-app" tabindex="-1" type="button" data-pick="app">
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                    <span>App</span>
                   </button>
-                  <button class="mockup__tab" role="tab" id="tab-sistema" aria-selected="false" aria-controls="panel-sistema" tabindex="-1" type="button">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema
+                  <button class="plaque plaque--sistema" role="tab" id="tab-sistema" aria-selected="false" aria-controls="panel-sistema" tabindex="-1" type="button" data-pick="medida">
+                    <svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>
+                    <span>Sistema</span>
                   </button>
                 </div>
               </div>
 
+              <div class="hero__actions">
+                <a class="btn btn--primary btn--lg" href="#contacto" data-service="web" data-hero-cta>Cotizar mi página web</a>
+                <a class="link" href="#servicios">Ver todos los servicios</a>
+              </div>
+            </div>
+
+            <!-- The selected example, framed inside the sign -->
+            <div class="hero__example" data-mockup>
               <div class="mockup__panels">
                 <!-- Panel: Web -->
                 <div class="mockup__panel is-active" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
@@ -296,14 +284,20 @@
               </div>
             </div>
           </div>
+
+          <ul class="hero__assurances">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Respuesta en menos de 24 horas</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Primera consulta sin costo</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Avances cada semana</li>
+          </ul>
         </div>
       </section>
 
       <!-- ============ Servicios ============ -->
-      <section class="section solutions" id="servicios" aria-labelledby="servicios-title">
+      <section class="section wall wall--white services" id="servicios" aria-labelledby="servicios-title">
         <div class="container">
           <header class="section-head">
-            <h2 id="servicios-title">Todo lo que tu proyecto digital necesita, con un solo equipo</h2>
+            <h2 class="sign-title" id="servicios-title">Todo lo que tu proyecto digital necesita, con un solo equipo</h2>
             <p>
               Desde tu primera página web hasta una plataforma completa. Puedes empezar
               por una pieza y sumar las demás cuando las necesites: como las construye el
@@ -311,71 +305,83 @@
             </p>
           </header>
 
-          <div class="solutions__grid">
-            <article class="solution">
-              <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
-              <h3>Páginas web y landing pages</h3>
-              <p>
-                Sitios corporativos, catálogos, plataformas web y landing pages que
-                cargan rápido, se ven impecables en cualquier pantalla y convierten
-                visitas en clientes.
-              </p>
-              <ul class="checklist">
-                <li>Diseño a la medida de tu marca, no plantillas genéricas.</li>
-                <li>Formularios, WhatsApp y pagos conectados desde el primer día.</li>
-                <li>Preparadas para aparecer en Google y medir resultados.</li>
-              </ul>
-              <a class="link" href="#contacto" data-service="web">Cotizar mi página web</a>
-            </article>
-
-            <article class="solution">
-              <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-              <h3>Aplicaciones móviles para iOS y Android</h3>
-              <p>
-                Apps rápidas y fáciles de usar, para tus clientes o para tu equipo de
-                trabajo. Las desarrollamos con una sola base de código para ambas
-                plataformas, lo que reduce costos y tiempos.
-              </p>
-              <ul class="checklist">
-                <li>Una app para iPhone y Android desde el mismo desarrollo.</li>
-                <li>Notificaciones, pagos, mapas y uso sin conexión cuando lo necesitas.</li>
-                <li>Publicación en App Store y Google Play incluida.</li>
-              </ul>
-              <a class="link" href="#contacto" data-service="app">Cotizar mi app</a>
-            </article>
-
-            <article class="solution solution--featured">
-              <div class="solution__main">
-                <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
-                <h3>Software a la medida y sistemas</h3>
+          <div class="services__grid">
+            <article class="service sign service--web">
+              <header class="service__band">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                <h3>Páginas web y landing pages</h3>
+              </header>
+              <div class="service__body">
                 <p>
-                  Cuando las hojas de cálculo y los programas genéricos ya no alcanzan,
-                  construimos el sistema que se adapta a tu operación, y no al revés.
+                  Sitios corporativos, catálogos, plataformas web y landing pages que
+                  cargan rápido, se ven impecables en cualquier pantalla y convierten
+                  visitas en clientes.
                 </p>
-                <a class="link" href="#contacto" data-service="medida">Contar mi proyecto</a>
+                <ul class="checklist">
+                  <li>Diseño a la medida de tu marca, no plantillas genéricas.</li>
+                  <li>Formularios, WhatsApp y pagos conectados desde el primer día.</li>
+                  <li>Preparadas para aparecer en Google y medir resultados.</li>
+                </ul>
+                <a class="link" href="#contacto" data-service="web">Cotizar mi página web</a>
               </div>
+            </article>
 
-              <div class="solution__verticals">
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistemas y paneles</h4>
-                  <ul class="checklist">
-                    <li>Inventarios, pedidos, clientes y reportes en un solo lugar.</li>
-                    <li>Usuarios con permisos según su rol.</li>
-                  </ul>
+            <article class="service sign service--app">
+              <header class="service__band">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                <h3>Aplicaciones móviles para iOS y Android</h3>
+              </header>
+              <div class="service__body">
+                <p>
+                  Apps rápidas y fáciles de usar, para tus clientes o para tu equipo de
+                  trabajo. Las desarrollamos con una sola base de código para ambas
+                  plataformas, lo que reduce costos y tiempos.
+                </p>
+                <ul class="checklist">
+                  <li>Una app para iPhone y Android desde el mismo desarrollo.</li>
+                  <li>Notificaciones, pagos, mapas y uso sin conexión cuando lo necesitas.</li>
+                  <li>Publicación en App Store y Google Play incluida.</li>
+                </ul>
+                <a class="link" href="#contacto" data-service="app">Cotizar mi app</a>
+              </div>
+            </article>
+
+            <article class="service sign service--sistema service--wide">
+              <header class="service__band">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                <h3>Software a la medida y sistemas</h3>
+              </header>
+              <div class="service__body service__body--wide">
+                <div class="service__intro">
+                  <p>
+                    Cuando las hojas de cálculo y los programas genéricos ya no alcanzan,
+                    construimos el sistema que se adapta a tu operación, y no al revés.
+                  </p>
+                  <a class="link" href="#contacto" data-service="medida">Contar mi proyecto</a>
                 </div>
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-zap"/></svg>Automatizaciones e integraciones</h4>
-                  <ul class="checklist">
-                    <li>Tareas repetitivas que se hacen solas.</li>
-                    <li>Conexión con facturación, pagos, correo o WhatsApp.</li>
-                  </ul>
-                </div>
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"/></svg>Plataformas listas para adaptar</h4>
-                  <ul class="checklist">
-                    <li>Soluciones probadas, como gestión de turnos y reservas.</li>
-                    <li>Las ajustamos a tu negocio en días, no en meses.</li>
-                  </ul>
+
+                <div class="capabilities">
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistemas y paneles</h4>
+                    <ul class="checklist">
+                      <li>Inventarios, pedidos, clientes y reportes en un solo lugar.</li>
+                      <li>Usuarios con permisos según su rol.</li>
+                    </ul>
+                  </div>
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-zap"/></svg>Automatizaciones e integraciones</h4>
+                    <ul class="checklist">
+                      <li>Tareas repetitivas que se hacen solas.</li>
+                      <li>Conexión con facturación, pagos, correo o WhatsApp.</li>
+                    </ul>
+                  </div>
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"/></svg>Plataformas listas para adaptar</h4>
+                    <ul class="checklist">
+                      <li>Soluciones probadas, como gestión de turnos y reservas.</li>
+                      <li>Las ajustamos a tu negocio en días, no en meses.</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </article>
@@ -383,11 +389,11 @@
         </div>
       </section>
 
-      <!-- ============ Ejemplos ============ -->
-      <section class="section examples" id="ejemplos" aria-labelledby="ejemplos-title">
+      <!-- ============ Ejemplos: a wall of signs ============ -->
+      <section class="section wall wall--yellow examples" id="ejemplos" aria-labelledby="ejemplos-title">
         <div class="container">
           <header class="section-head">
-            <h2 id="ejemplos-title">Lo que podemos construir para ti</h2>
+            <h2 class="sign-title" id="ejemplos-title">Lo que podemos construir para ti</h2>
             <p>
               Seis escenarios de ejemplo, de sectores distintos. Cada proyecto empieza
               por entender cómo funciona tu negocio.
@@ -395,10 +401,10 @@
           </header>
 
           <div class="examples__grid">
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
+                <span class="chip chip--web"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
               </div>
               <h3>Sitio corporativo para una constructora</h3>
               <dl class="example__body">
@@ -407,10 +413,10 @@
               </dl>
             </article>
 
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
+                <span class="chip chip--web"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
               </div>
               <h3>Catálogo en línea para una marca de ropa</h3>
               <dl class="example__body">
@@ -419,10 +425,10 @@
               </dl>
             </article>
 
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-coffee"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
+                <span class="chip chip--app"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
               </div>
               <h3>App de pedidos y fidelización para una cafetería</h3>
               <dl class="example__body">
@@ -431,10 +437,10 @@
               </dl>
             </article>
 
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
+                <span class="chip chip--app"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
               </div>
               <h3>App para técnicos en campo</h3>
               <dl class="example__body">
@@ -443,10 +449,10 @@
               </dl>
             </article>
 
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
+                <span class="chip chip--sistema"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
               </div>
               <h3>Turnos y reservas para barberías u hoteles</h3>
               <dl class="example__body">
@@ -455,10 +461,10 @@
               </dl>
             </article>
 
-            <article class="example">
+            <article class="example sign">
               <div class="example__top">
                 <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
-                <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
+                <span class="chip chip--sistema"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
               </div>
               <h3>Panel administrativo para una distribuidora</h3>
               <dl class="example__body">
@@ -471,10 +477,10 @@
       </section>
 
       <!-- ============ Proceso ============ -->
-      <section class="section process" id="proceso" aria-labelledby="proceso-title">
+      <section class="section wall wall--green process" id="proceso" aria-labelledby="proceso-title">
         <div class="container">
           <header class="section-head">
-            <h2 id="proceso-title">Un proceso corto, claro y sin sorpresas</h2>
+            <h2 class="sign-title" id="proceso-title">Un proceso corto, claro y sin sorpresas</h2>
             <p>
               Sabes en qué etapa va tu proyecto, qué sigue y cuánto cuesta desde el
               principio.
@@ -522,10 +528,10 @@
       </section>
 
       <!-- ============ FAQ ============ -->
-      <section class="section faq" id="preguntas" aria-labelledby="faq-title">
+      <section class="section wall wall--white faq" id="preguntas" aria-labelledby="faq-title">
         <div class="container faq__grid">
           <header class="faq__intro">
-            <h2 id="faq-title">Preguntas frecuentes</h2>
+            <h2 class="sign-title" id="faq-title">Preguntas frecuentes</h2>
             <p>
               Si tu duda no está aquí, escríbenos. Te respondemos en menos de un día
               hábil.
@@ -537,7 +543,7 @@
             <details class="faq-item">
               <summary>
                 ¿Cuánto cuesta un proyecto?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Depende de qué necesitas construir. Después de la primera conversación te enviamos una propuesta con el alcance, las etapas y el precio, sin compromiso. Los proyectos grandes se dividen en etapas para que no tengas que invertir todo de una vez.</p>
@@ -546,7 +552,7 @@
             <details class="faq-item">
               <summary>
                 ¿Cuánto tiempo tarda?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Una landing page suele estar lista en una a tres semanas. Los sitios completos, las apps y los sistemas se entregan por etapas: en la propuesta te damos un cronograma, y desde las primeras semanas ya puedes probar avances reales.</p>
@@ -555,7 +561,7 @@
             <details class="faq-item">
               <summary>
                 ¿Hacen apps para iPhone y Android?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Sí. Desarrollamos apps multiplataforma: una sola base de código que funciona en iOS y Android. Así pagas un desarrollo en lugar de dos, y ambas versiones reciben las mejoras al mismo tiempo. También nos encargamos de publicarlas en App Store y Google Play.</p>
@@ -564,7 +570,7 @@
             <details class="faq-item">
               <summary>
                 ¿Puedo empezar con algo pequeño?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Sí, y muchas veces es lo más recomendable. Puedes empezar con una landing page o con una primera versión que tenga solo lo esencial, validar con tus clientes y ampliar después sobre la misma base.</p>
@@ -573,7 +579,7 @@
             <details class="faq-item">
               <summary>
                 No sé nada de tecnología. ¿Puedo trabajar con ustedes?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Claro. Tú nos cuentas cómo funciona tu negocio y qué quieres lograr; nosotros nos encargamos de la parte técnica y te explicamos cada decisión en términos simples. Al terminar, capacitamos a tu equipo.</p>
@@ -582,7 +588,7 @@
             <details class="faq-item">
               <summary>
                 ¿Qué pasa si necesito cambios después del lanzamiento?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Seguimos disponibles. Ofrecemos planes de soporte y mejora continua, y los ajustes pequeños durante las primeras semanas están incluidos.</p>
@@ -591,7 +597,7 @@
             <details class="faq-item">
               <summary>
                 ¿Mis datos y los de mis clientes están seguros?
-                <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                <span class="faq-item__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"/></svg></span>
               </summary>
               <div class="faq-item__body">
                 <p>Sí. Usamos conexiones cifradas, copias de seguridad periódicas y accesos con permisos por usuario. Tus datos son tuyos y puedes pedir una copia cuando quieras.</p>
@@ -602,10 +608,10 @@
       </section>
 
       <!-- ============ CTA final + formulario ============ -->
-      <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <section class="contact wall wall--red" id="contacto" aria-labelledby="contacto-title">
         <div class="container contact__grid">
           <div class="contact__copy">
-            <h2 id="contacto-title">Cuéntanos qué quieres construir</h2>
+            <h2 class="sign-title" id="contacto-title">Cuéntanos qué quieres construir</h2>
             <p>
               Pide una cotización o agenda una llamada inicial. Te respondemos en menos
               de 24 horas con una propuesta concreta, no con un catálogo.
@@ -622,7 +628,7 @@
             </ul>
           </div>
 
-          <div class="contact__card">
+          <div class="contact__card sign">
             <form class="form" novalidate data-contact-form>
               <div class="form__row">
                 <div class="field" data-field="nombre">
@@ -691,18 +697,11 @@
     </main>
 
     <!-- ============ Footer ============ -->
-    <footer class="site-footer">
+    <footer class="site-footer wall wall--ink">
       <div class="container">
         <div class="site-footer__grid">
           <div class="site-footer__about">
-            <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">
-              <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="9" fill="#0f172a"/>
-                <path d="M10 9.5v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-                <path d="m15.5 12 7 8.5M22.5 12l-7 8.5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              Innovatex
-            </a>
+            <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">Innovatex</a>
             <p>Desarrollo de páginas web, aplicaciones móviles y software a la medida para empresas y emprendedores de cualquier sector.</p>
           </div>
 
