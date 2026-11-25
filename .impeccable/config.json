@@ -1,0 +1,83 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.204Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.340Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.475Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.628Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-25T22:20:31.778Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-11-25T22:20:31.915Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:32.065Z",
+        "reason": "Claude, measured rendered page 2026-11-25: sections ~117px, .appt 8px, mockup panel 20px, FAQ summaries 16px; chips are compact by design; phone rows 6px at 11px in aria-hidden miniature."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:32.232Z",
+        "reason": "Claude, tokens: h1 up to 61px and h2 up to 39px vs 16px body via clamp(), which the static scan does not resolve."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "src/styles/sections.css"
+        ],
+        "createdAt": "2026-11-25T22:20:40.356Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25); hero grid is part of it"
+      }
+    ]
+  }
+}

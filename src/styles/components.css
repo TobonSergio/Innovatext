@@ -203,7 +203,7 @@
 }
 
 .field__control::placeholder {
-  color: #8a93a3;
+  color: var(--c-ink-3); /* 5.9:1 on white (AA) */
 }
 
 .field__control:hover {
