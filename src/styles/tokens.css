@@ -1,80 +1,73 @@
 /* ==========================================================
    Innovatex: design tokens (single source of truth)
-   World: rotulación popular, the hand-painted signage of
-   Colombian shopfronts. Flat paint, hard edges, black keylines,
-   block-shadow lettering. No gradients, no blur, no soft glow.
+   Every color, size and timing used by the page lives here.
    ========================================================== */
 
 :root {
-  /* ---- Paint: walls (full-bleed fields) ----
-     Contrast measured: white on cobalt 8.35, on red 5.35, on green 6.51;
-     ink on yellow 14.5. */
-  --paint-cobalt: #1d3fbf;
-  --paint-cobalt-deep: #142d8c;
-  --paint-red: #c8321c;
-  --paint-red-deep: #9e2614;
-  --paint-green: #0b6b4d;
-  --paint-green-deep: #08523b;
-  --paint-yellow: #ffd23f;
-  --paint-yellow-deep: #f2bc00;
-  --paint-white: #ffffff;
-  --paint-wall: #f4f4f0;      /* plain whitewashed wall for reading sections */
-  --ink: #000000;             /* keylines, block shadows, primary text */
-  --rule: #d6d6cf;            /* hairlines inside miniature examples */
-  --rule-strong: #a8a89f;
+  /* ---- Color: surfaces & ink (light) ---- */
+  --c-bg: #f7f7f5;
+  --c-surface: #ffffff;
+  --c-surface-2: #eff0ec;
+  --c-ink: #0f172a;          /* headings, primary text   (17:1 on bg) */
+  --c-ink-2: #3f4a5c;        /* body text                (8.6:1 on bg) */
+  --c-ink-3: #5b6577;        /* secondary / meta text    (5.6:1 on bg) */
+  --c-line: #e2e3de;
+  --c-line-strong: #cdd0c8;
 
-  /* ---- Text ---- */
-  --text: #000000;
-  --text-2: #2b2b2b;          /* body on white (14.2:1) */
-  --text-3: #4a4a4a;          /* secondary on white/wall (8.0:1+) */
-  --text-on-cobalt: #ffffff;
-  --text-on-cobalt-2: #dce4ff; /* 6.6:1 */
-  --text-on-green: #ffffff;
-  --text-on-green-2: #d5f0e5;  /* 5.4:1 */
-  --text-on-red: #ffffff;
-  --text-on-red-2: #fff1ec;    /* tint, not gray */
+  /* ---- Color: brand ----
+     Accent pair validated with the dataviz palette checker
+     (light: #2563EB + #0D9488, dark: #3B82F6 + #0D9488). */
+  --c-accent: #2563eb;       /* 5.2:1 with white text */
+  --c-accent-hover: #1d4ed8;
+  --c-accent-press: #1e40af;
+  --c-accent-soft: #e7eefd;
+  --c-accent-on-dark: #3b82f6;
+  --c-teal: #0d9488;         /* marks & icons only (3.7:1) */
+  --c-teal-ink: #0f766e;     /* teal text (5.5:1 on white) */
+  --c-teal-soft: #e2f3f1;
 
-  /* ---- Service colors: color follows the entity everywhere ---- */
-  --svc-web: var(--paint-red);
-  --svc-app: var(--paint-green);
-  --svc-sistema: var(--paint-cobalt);
+  /* ---- Color: status (reserved, always paired with icon + label) ---- */
+  --c-success: #0f766e;
+  --c-success-soft: #e2f3f1;
+  --c-warn: #b45309;
+  --c-warn-soft: #fdf1e1;
+  --c-error: #b42318;
+  --c-error-soft: #fdecea;
 
-  /* ---- Status (always paired with icon + label) ---- */
-  --ok: #0b6b4d;
-  --ok-soft: #dcf2e9;
-  --wait: #8a5a00;
-  --wait-soft: #fff1c2;
-  --error: #b3261e;
-  --error-soft: #fde7e4;
+  /* ---- Color: night band (final CTA) ---- */
+  --c-night: #0f172a;
+  --c-night-2: #1e293b;
+  --c-night-ink: #f1f5f9;
+  --c-night-ink-2: #b6c2d3;
+  --c-night-line: #2c3a50;
 
-  /* ---- Focus: ink ring by default; walls override with yellow ---- */
-  --focus: var(--ink);
+  /* ---- Focus ring ---- */
+  --focus-ring: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-accent);
 
   /* ---- Typography ---- */
-  --font-sign: "Bungee", "Archivo", system-ui, sans-serif;  /* display, caps by design */
-  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Scale: 1.25 ratio at 16px; display sizes fluid */
+  /* Major-third scale (1.25) anchored at 16px */
   --fs-xs: 0.8125rem;   /* 13 */
-  --fs-sm: 0.9375rem;   /* 15 */
-  --fs-base: 1.0625rem; /* 17: generous for phones in daylight */
-  --fs-md: 1.1875rem;   /* 19 */
-  --fs-lg: 1.375rem;    /* 22 */
-  --fs-xl: 1.75rem;     /* 28 */
-  --fs-sign-sm: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-  --fs-sign-md: clamp(1.75rem, 1.2rem + 2.2vw, 2.875rem);
-  --fs-sign-xl: clamp(3rem, 1.6rem + 6.4vw, 6rem);
-  --fs-promise: clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem);
+  --fs-sm: 0.875rem;    /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-md: 1.125rem;    /* 18 */
+  --fs-lg: 1.25rem;     /* 20 */
+  --fs-xl: 1.5625rem;   /* 25 */
+  --fs-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.4375rem);  /* 28 → 39 */
+  --fs-hero: clamp(2.25rem, 1.5rem + 3.4vw, 3.8125rem);  /* 36 → 61 */
 
-  --lh-sign: 1.02;
-  --lh-tight: 1.15;
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
   --lh-body: 1.6;
-  --measure: 66ch;
 
-  /* Block-shadow lettering: the world's one depth device, text only */
-  --sign-shadow-sm: 2px 2px 0 var(--ink);
-  --sign-shadow: 3px 3px 0 var(--ink);
-  --sign-shadow-lg: 5px 5px 0 var(--ink);
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --measure: 62ch;
 
   /* ---- Spacing (4px base) ---- */
   --sp-1: 0.25rem;
@@ -88,35 +81,33 @@
   --sp-12: 3rem;
   --sp-16: 4rem;
   --sp-20: 5rem;
+  --sp-24: 6rem;
   --section-y: clamp(4rem, 2.5rem + 6vw, 7.5rem);
 
   /* ---- Layout ---- */
-  --container: 1200px;
+  --container: 1180px;
   --gutter: 16px;
   --header-h: 68px;
 
-  /* ---- Keylines & corners (painted signs, slightly eased corners) ---- */
-  --line: 2px;
-  --line-heavy: 3px;
-  --r-sign: 10px;
-  --r-plaque: 6px;
-  --r-pill: 999px;
-  /* Filete (the thin painted inner border of a sign) lives on .sign in
-     components.css; set --filete-color on an instance to recolor it. */
+  /* ---- Radius (by hierarchy, not one-size-fits-all) ---- */
+  --r-xs: 6px;    /* chips, small controls */
+  --r-sm: 8px;    /* buttons, inputs */
+  --r-md: 12px;   /* secondary panels */
+  --r-lg: 20px;   /* featured surfaces, mockup */
+  --r-full: 999px;
 
-  /* ---- Motion (Emil Kowalski's curves) ---- */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* responses, enters */
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* on-screen morphs */
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* menus, sheets */
-  --dur-press: 120ms;
-  --dur-fast: 160ms;
+  /* ---- Shadows (two layers: contact + ambient) ---- */
+  --sh-1: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 1px rgb(15 23 42 / 0.04);
+  --sh-2: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -8px rgb(15 23 42 / 0.14);
+  --sh-3: 0 2px 4px rgb(15 23 42 / 0.06), 0 24px 48px -16px rgb(15 23 42 / 0.22);
+
+  /* ---- Motion ---- */
+  --dur-fast: 150ms;
   --dur-base: 220ms;
-  --dur-drawer: 320ms;
-  --dur-paint: 620ms;
-
-  /* ---- Layers ---- */
-  --z-header: 50;
-  --z-menu: 49;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);        /* responses to input */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* state swaps */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);   /* page-load sequence */
 }
 
 @media (min-width: 640px) {
@@ -124,5 +115,5 @@
 }
 
 @media (min-width: 1024px) {
-  :root { --gutter: 40px; --header-h: 76px; }
+  :root { --gutter: 32px; --header-h: 76px; }
 }

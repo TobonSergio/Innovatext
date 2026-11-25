@@ -1,5 +1,5 @@
 /* ==========================================================
-   Base: reset, type, walls, browser surfaces, motion policy
+   Base: reset, typography, layout primitives, motion policy
    ========================================================== */
 
 *,
@@ -13,24 +13,18 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + var(--sp-4));
-  /* Browser surfaces carry the palette too */
-  scrollbar-color: var(--ink) var(--paint-wall);
-  accent-color: var(--paint-cobalt);
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
-  background: var(--paint-wall);
-  color: var(--text-2);
+  min-height: 100vh;
+  background: var(--c-bg);
+  color: var(--c-ink-2);
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
-  font-variant-numeric: tabular-nums;
-  caret-color: var(--paint-cobalt);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
   overflow-x: clip;
 }
 
@@ -43,11 +37,11 @@ h2,
 h3,
 h4 {
   margin: 0;
-  color: var(--text);
-  font-family: var(--font-body);
-  font-weight: 800;
-  line-height: var(--lh-tight);
-  letter-spacing: -0.01em;
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -70,8 +64,6 @@ svg {
 
 a {
   color: inherit;
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 2px;
 }
 
 button,
@@ -86,71 +78,14 @@ button {
   cursor: pointer;
 }
 
-::selection {
-  background: var(--paint-yellow);
-  color: var(--ink);
-}
-
-/* One focus language: a thick painted outline that sits off the element */
 :focus-visible {
-  outline: var(--line-heavy) solid var(--focus);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
-/* ---- Walls: full-bleed painted fields. Each sets its own ink and focus. ---- */
-
-.wall {
-  position: relative;
-  color: var(--text-2);
-}
-
-.wall--white {
-  background: var(--paint-white);
-}
-
-.wall--plain {
-  background: var(--paint-wall);
-}
-
-.wall--cobalt {
-  --focus: var(--paint-yellow);
-  background: var(--paint-cobalt);
-  color: var(--text-on-cobalt-2);
-}
-
-.wall--green {
-  --focus: var(--paint-yellow);
-  background: var(--paint-green);
-  color: var(--text-on-green-2);
-}
-
-.wall--red {
-  --focus: var(--paint-yellow);
-  background: var(--paint-red);
-  color: var(--text-on-red-2);
-}
-
-.wall--yellow {
-  background: var(--paint-yellow);
-  color: var(--ink);
-}
-
-.wall--ink {
-  --focus: var(--paint-yellow);
-  background: var(--ink);
-  color: #d9d9d9;
-}
-
-.wall--cobalt :is(h1, h2, h3, h4),
-.wall--green :is(h1, h2, h3, h4),
-.wall--red :is(h1, h2, h3, h4),
-.wall--ink :is(h1, h2, h3, h4) {
-  color: var(--paint-white);
-}
-
-/* Anything painted white inside a colored wall resets to ink focus */
-.sign {
-  --focus: var(--ink);
+::selection {
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
 }
 
 /* ---- Layout primitives ---- */
@@ -169,28 +104,17 @@ button {
 .section-head {
   display: grid;
   gap: var(--sp-4);
-  max-width: 48rem;
+  max-width: 44rem;
   margin-bottom: var(--sp-12);
 }
 
+.section-head h2 {
+  font-size: var(--fs-2xl);
+}
+
 .section-head p {
-  max-width: 58ch;
   font-size: var(--fs-md);
-}
-
-/* Section titles are painted lettering */
-.sign-title {
-  font-family: var(--font-sign);
-  font-size: var(--fs-sign-md);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: 0;
-}
-
-.wall--cobalt .sign-title,
-.wall--green .sign-title,
-.wall--red .sign-title {
-  text-shadow: var(--sign-shadow);
+  max-width: var(--measure);
 }
 
 .icon {
@@ -199,7 +123,7 @@ button {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -227,12 +151,11 @@ button {
   top: -100px;
   z-index: 100;
   padding: var(--sp-2) var(--sp-4);
-  border: var(--line) solid var(--ink);
-  border-radius: var(--r-plaque);
-  background: var(--paint-yellow);
-  color: var(--ink);
-  font-weight: 700;
+  background: var(--c-ink);
+  color: var(--c-surface);
+  border-radius: var(--r-sm);
   text-decoration: none;
+  font-weight: var(--fw-medium);
 }
 
 .skip-link:focus-visible {
@@ -240,8 +163,7 @@ button {
 }
 
 /* ---- Motion policy ----
-   Reduced motion keeps opacity changes (they orient without moving)
-   and drops every transform, clip and height animation. */
+   Anything that moves must also stop moving here. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -253,7 +175,7 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
-    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
 }
