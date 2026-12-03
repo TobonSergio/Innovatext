@@ -1,0 +1,8 @@
+{
+  // Sirve la landing estática generada por `npm run build` (carpeta dist/).
+  "name": "innovatext",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
