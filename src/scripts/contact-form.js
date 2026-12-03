@@ -1,12 +1,19 @@
 /**
  * Contact form: client-side validation and loading / error / success states.
  *
- * PENDIENTE: no backend is connected yet. Set CONTACT_ENDPOINT to a URL that
- * accepts a JSON POST (your own API, Formspree, a serverless function, etc.).
- * While it is null, submissions are simulated so the UI can be reviewed, and a
- * warning is logged to the console.
+ * The destination lives in src/config.js (CONTACT_ENDPOINT). While it is null,
+ * submissions are simulated so the UI can be reviewed, and a warning is logged.
  */
-const CONTACT_ENDPOINT = null;
+import { CONTACT_ENDPOINT } from "../config.js";
+import { track } from "./analytics.js";
+import { whatsappUrl } from "./contact-links.js";
+
+const SERVICE_LABEL = {
+  web: "página web o landing page",
+  app: "aplicación móvil",
+  medida: "software a la medida o sistema",
+  "no-se": "asesoría (aún no lo sabe)",
+};
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s()-]{6,}$/;
@@ -32,6 +39,7 @@ export function initContactForm() {
   const success = document.querySelector("[data-form-success]");
   const successName = document.querySelector("[data-success-name]");
   const resetBtn = document.querySelector("[data-form-reset]");
+  const whatsappLink = document.querySelector("[data-whatsapp-continue]");
   const touched = new Set();
 
   function validateField(name) {
@@ -109,12 +117,23 @@ export function initContactForm() {
     try {
       await send(payload);
       successName.textContent = payload.nombre.trim().split(/\s+/)[0];
+      track("form_submit", { servicio: payload.servicio });
+      const service = SERVICE_LABEL[payload.servicio] ?? "un proyecto";
+      const text = `Hola, soy ${payload.nombre.trim()}. Acabo de enviar una solicitud en su sitio para ${service}.\n\n${payload.mensaje.trim()}`;
+      const waUrl = whatsappUrl(text);
+      if (whatsappLink && waUrl) {
+        whatsappLink.href = waUrl;
+        whatsappLink.target = "_blank";
+        whatsappLink.rel = "noopener";
+        whatsappLink.hidden = false;
+      }
       form.hidden = true;
       success.hidden = false;
       success.focus();
     } catch (err) {
       console.error(err);
       alertBox.hidden = false;
+      track("form_error");
     } finally {
       setLoading(false);
     }
@@ -126,6 +145,7 @@ export function initContactForm() {
     form.querySelectorAll(".field.is-invalid").forEach((f) => f.classList.remove("is-invalid"));
     form.querySelectorAll("[aria-invalid]").forEach((c) => c.removeAttribute("aria-invalid"));
     success.hidden = true;
+    if (whatsappLink) whatsappLink.hidden = true;
     form.hidden = false;
     form.querySelector(".field__control")?.focus();
   });

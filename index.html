@@ -8,12 +8,19 @@
       name="description"
       content="Innovatex diseña y construye páginas web, aplicaciones móviles para iOS y Android, y software a la medida para empresas y emprendedores de cualquier sector."
     />
-    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Social preview. Once there is a domain, og:image must be an absolute URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Innovatex: web, apps móviles y software a la medida" />
+    <meta property="og:description" content="Un solo equipo para tu página web, tu aplicación móvil o tu sistema." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <!-- Plain <link> tags so styles load under any server (Vite, Live Server, file://). -->
@@ -21,6 +28,19 @@
     <link rel="stylesheet" href="./src/styles/base.css" />
     <link rel="stylesheet" href="./src/styles/components.css" />
     <link rel="stylesheet" href="./src/styles/sections.css" />
+    <link rel="stylesheet" href="./src/styles/motion.css" />
+    <script>
+      // Theme before first paint (no flash): saved choice, else the system's.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("innovatex-theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#000000" : "#ffffff";
+      })();
+    </script>
     <script>
       // Enable entrance styles only with JS, and never leave content hidden
       // if the main bundle fails to load.
@@ -38,30 +58,22 @@
     <!-- SVG icon sprite (one stroke style for the whole page) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
-        <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
         <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
         <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
         <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
-        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></symbol>
-        <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></symbol>
         <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
         <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-        <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></symbol>
-        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
-        <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></symbol>
-        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3a5 5 0 0 0-1-1Z"/></symbol>
-        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
-        <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4.5 9 8 12 8Zm0 0s1.5-5 4-3.5S15 8 12 8Z"/></symbol>
-        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
         <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
         <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
         <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
       </defs>
     </svg>
@@ -71,7 +83,7 @@
       <div class="container site-header__inner">
         <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">
           <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#0f172a"/>
+            <rect width="32" height="32" rx="6"/>
             <path d="M10 9.5v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
             <path d="m15.5 12 7 8.5M22.5 12l-7 8.5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
           </svg>
@@ -81,25 +93,32 @@
         <nav class="nav" aria-label="Principal">
           <ul class="nav__list">
             <li><a class="nav__link" href="#servicios">Servicios</a></li>
-            <li><a class="nav__link" href="#ejemplos">Web y móvil</a></li>
+            <li><a class="nav__link" href="#ejemplos">Ejemplos</a></li>
             <li><a class="nav__link" href="#proceso">Proceso</a></li>
             <li><a class="nav__link" href="#preguntas">Preguntas</a></li>
           </ul>
         </nav>
 
-        <a class="btn btn--primary site-header__cta" href="#contacto">Solicitar cotización</a>
+        <div class="site-header__actions">
+          <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro" data-theme-toggle hidden>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
 
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          data-menu-toggle
-        >
-          <span class="visually-hidden">Abrir menú</span>
-          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-        </button>
+          <a class="btn btn--primary site-header__cta" href="#contacto" data-magnetic data-track="cta_click" data-track-label="encabezado">Solicitar cotización</a>
+
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            data-menu-toggle
+          >
+            <span class="visually-hidden">Abrir menú</span>
+            <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -107,7 +126,7 @@
       <nav aria-label="Principal (móvil)">
         <ul class="mobile-menu__list">
           <li><a class="mobile-menu__link" href="#servicios">Servicios</a></li>
-          <li><a class="mobile-menu__link" href="#ejemplos">Web y móvil</a></li>
+          <li><a class="mobile-menu__link" href="#ejemplos">Ejemplos</a></li>
           <li><a class="mobile-menu__link" href="#proceso">Proceso</a></li>
           <li><a class="mobile-menu__link" href="#preguntas">Preguntas</a></li>
         </ul>
@@ -116,199 +135,101 @@
     </div>
 
     <main id="contenido">
-      <!-- ============ Hero ============ -->
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <p class="hero__kicker" data-enter>
-              <span class="hero__kicker-dot" aria-hidden="true"></span>
-              Desarrollo web, móvil y software a la medida
-            </p>
-            <h1 class="hero__title" id="hero-title" data-enter>
-              Diseñamos y construimos la web, la app o el sistema que tu negocio necesita.
-            </h1>
-            <p class="hero__lead" data-enter>
-              Somos un equipo de desarrolladores que convierte ideas y procesos en
-              productos digitales que funcionan: sitios que atraen clientes, apps que la
-              gente usa y sistemas que ordenan tu operación. Con código limpio y avances
-              que puedes probar cada semana.
-            </p>
-            <div class="hero__actions" data-enter>
-              <a class="btn btn--primary btn--lg" href="#contacto" data-service="web" data-hero-cta>Cotizar mi página web</a>
-              <a class="btn btn--secondary btn--lg" href="#servicios">Ver servicios</a>
+      <!-- ============ Hero + gallery ============ -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title" data-glow>
+        <div class="container hero__copy">
+          <h1 class="hero__title" id="hero-title" data-enter data-split>
+            Construimos la web, la app o el sistema que tu negocio necesita
+          </h1>
+          <p class="hero__lead" data-enter>
+            Un solo equipo de desarrolladores, trato directo con quien programa y
+            avances que puedes probar cada semana.
+          </p>
+          <div class="picker" data-enter>
+            <p class="picker__label" id="picker-label">¿Qué quieres construir?</p>
+            <div class="picker__options" role="group" aria-labelledby="picker-label" data-picker>
+              <button class="picker__option" type="button" aria-pressed="false" data-pick="web">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg>Web
+              </button>
+              <button class="picker__option" type="button" aria-pressed="false" data-pick="app">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>App
+              </button>
+              <button class="picker__option" type="button" aria-pressed="false" data-pick="medida">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema
+              </button>
             </div>
-            <ul class="hero__assurances" data-enter>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Respuesta en menos de 24 horas</li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Primera consulta sin costo</li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Avances cada semana</li>
-            </ul>
           </div>
+          <div data-enter>
+            <a class="btn btn--primary btn--lg hero__cta" href="#contacto" data-hero-cta data-magnetic data-track="cta_click" data-track-label="hero">Cotizar mi proyecto</a>
+          </div>
+          <ul class="hero__assurances" data-enter>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Respuesta en menos de 24 horas</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Primera consulta sin costo</li>
+          </ul>
+        </div>
 
-          <!-- Product mockup: one window, three kinds of product -->
-          <div class="hero__visual" data-enter>
-            <div class="mockup" data-mockup>
-              <div class="mockup__bar">
-                <div class="mockup__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="mockup__tabs" data-mockup-tabs role="tablist" aria-label="Ejemplos de lo que construimos">
-                  <button class="mockup__tab" role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web" type="button" data-pick="web">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg>Web
-                  </button>
-                  <button class="mockup__tab" role="tab" id="tab-app" aria-selected="false" aria-controls="panel-app" tabindex="-1" type="button" data-pick="app">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>App
-                  </button>
-                  <button class="mockup__tab" role="tab" id="tab-sistema" aria-selected="false" aria-controls="panel-sistema" tabindex="-1" type="button" data-pick="medida">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema
-                  </button>
-                </div>
-              </div>
-
-              <div class="mockup__panels">
-                <!-- Panel: Web -->
-                <div class="mockup__panel is-active" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
-                  <div class="mockup__head">
-                    <p class="mockup__title">Sitio corporativo</p>
-                    <span class="chip chip--neutral">Ejemplo</span>
-                  </div>
-
-                  <div class="site-preview">
-                    <div class="site-preview__url">
-                      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
-                      www.tuempresa.com
-                    </div>
-                    <div class="site-preview__page">
-                      <div class="site-preview__nav" aria-hidden="true">
-                        <span class="site-preview__logo">Andina Obras</span>
-                        <span class="site-preview__links"><i></i><i></i><i></i></span>
-                      </div>
-                      <div class="site-preview__hero">
-                        <div class="site-preview__copy">
-                          <p class="site-preview__h">Construimos y remodelamos con fecha de entrega.</p>
-                          <span class="site-preview__line"></span>
-                          <span class="site-preview__line site-preview__line--short"></span>
-                          <span class="site-preview__btn">Cotizar obra</span>
-                        </div>
-                        <div class="site-preview__media" aria-hidden="true">
-                          <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>
-                        </div>
-                      </div>
-                      <ul class="site-preview__tiles">
-                        <li>Obras residenciales</li>
-                        <li>Remodelaciones</li>
-                        <li>Locales comerciales</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <ul class="mockup__tags">
-                    <li class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Adaptado a celular</li>
-                    <li class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Formulario conectado</li>
-                    <li class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Listo para Google</li>
-                  </ul>
-                </div>
-
-                <!-- Panel: App -->
-                <div class="mockup__panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app">
-                  <div class="mockup__head">
-                    <p class="mockup__title">App de pedidos</p>
-                    <span class="chip chip--neutral">Ejemplo</span>
-                  </div>
-
-                  <div class="phone-stage">
-                    <div class="phone" aria-label="Pantalla de ejemplo de una app de pedidos para una cafetería" role="img">
-                      <div class="phone__notch" aria-hidden="true"></div>
-                      <div class="phone__screen" aria-hidden="true">
-                        <p class="phone__hello">Hola, Laura</p>
-                        <p class="phone__title">Tu pedido está casi listo</p>
-
-                        <div class="phone__card">
-                          <div class="phone__progress"><span></span><span></span><span class="is-off"></span></div>
-                          <div class="phone__steps"><span>Recibido</span><span>Preparando</span><span>Listo</span></div>
-                        </div>
-
-                        <div class="phone__card">
-                          <p class="phone__label">Sellos: 6 de 8</p>
-                          <div class="phone__stamps">
-                            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
-                          </div>
-                        </div>
-
-                        <ul class="phone__menu">
-                          <li><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg><span>Capuchino</span><b><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></b></li>
-                          <li><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg><span>Latte de vainilla</span><b><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></b></li>
-                        </ul>
-
-                        <div class="phone__tabbar">
-                          <svg class="icon is-on" aria-hidden="true"><use href="#i-home"/></svg>
-                          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
-                          <svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>
-                          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <ul class="mockup__tags">
-                    <li class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>iOS</li>
-                    <li class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Android</li>
-                    <li class="chip chip--neutral">Una sola base de código</li>
-                  </ul>
-                </div>
-
-                <!-- Panel: Sistema -->
-                <div class="mockup__panel" id="panel-sistema" role="tabpanel" aria-labelledby="tab-sistema">
-                  <div class="mockup__head">
-                    <p class="mockup__title">Panel de operaciones</p>
-                    <span class="chip chip--neutral">Ejemplo</span>
-                  </div>
-
-                  <dl class="mockup__kpis">
-                    <div class="kpi">
-                      <dt class="kpi__label">Pedidos de hoy</dt>
-                      <dd class="kpi__value">131</dd>
-                    </div>
-                    <div class="kpi">
-                      <dt class="kpi__label">Entregas a tiempo</dt>
-                      <dd class="kpi__value">96 %</dd>
-                    </div>
-                  </dl>
-
-                  <figure class="chart" data-chart aria-label="Pedidos por día. El día con más pedidos es el viernes, con 131.">
-                    <figcaption class="chart__title">Pedidos por día</figcaption>
-                    <div class="chart__plot" data-chart-plot>
-                      <div class="chart__grid" aria-hidden="true"><span></span><span></span><span></span></div>
-                      <div class="chart__bars" data-chart-bars>
-                        <button type="button" class="chart__col" style="--i:0" data-tip="Lunes: 96 pedidos" aria-label="Lunes: 96 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:61.9%"></span></span><span class="chart__day" aria-hidden="true">Lun</span></button>
-                        <button type="button" class="chart__col" style="--i:1" data-tip="Martes: 104 pedidos" aria-label="Martes: 104 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:67.1%"></span></span><span class="chart__day" aria-hidden="true">Mar</span></button>
-                        <button type="button" class="chart__col" style="--i:2" data-tip="Miércoles: 99 pedidos" aria-label="Miércoles: 99 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:63.9%"></span></span><span class="chart__day" aria-hidden="true">Mié</span></button>
-                        <button type="button" class="chart__col" style="--i:3" data-tip="Jueves: 118 pedidos" aria-label="Jueves: 118 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:76.1%"></span></span><span class="chart__day" aria-hidden="true">Jue</span></button>
-                        <button type="button" class="chart__col is-today" style="--i:4" data-tip="Viernes (hoy): 131 pedidos" aria-label="Viernes, hoy: 131 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:84.5%"></span><span class="chart__value" aria-hidden="true" style="--h:84.5%">131</span></span><span class="chart__day" aria-hidden="true">Vie</span></button>
-                        <button type="button" class="chart__col" style="--i:5" data-tip="Sábado: 87 pedidos" aria-label="Sábado: 87 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:56.1%"></span></span><span class="chart__day" aria-hidden="true">Sáb</span></button>
-                        <button type="button" class="chart__col" style="--i:6" data-tip="Domingo: 52 pedidos" aria-label="Domingo: 52 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:33.5%"></span></span><span class="chart__day" aria-hidden="true">Dom</span></button>
-                      </div>
-                      <div class="chart__tooltip" aria-hidden="true" data-chart-tooltip hidden></div>
-                    </div>
-                  </figure>
-
-                  <div class="mockup__list">
-                    <p class="mockup__list-title">Automatizaciones de hoy</p>
-                    <ul>
-                      <li class="appt"><span class="appt__time">08:00</span><span class="appt__what">Reporte diario enviado a gerencia</span><span class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hecho</span></span></li>
-                      <li class="appt"><span class="appt__time">10:45</span><span class="appt__what">Facturas enviadas a 24 clientes</span><span class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hecho</span></span></li>
-                      <li class="appt"><span class="appt__time">14:00</span><span class="appt__what">Alerta de stock bajo en 3 productos</span><span class="chip chip--wait"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Pendiente</span></span></li>
-                    </ul>
-                  </div>
-                </div>
+        <div class="gallery" data-gallery data-enter>
+          <div class="gallery__rows">
+            <div class="gallery__row" role="region" aria-label="Ejemplos de proyectos, primera fila" tabindex="0">
+              <div class="gallery__track">
+                <ul class="gallery__list">
+                  <li><figure class="piece" data-kind="web"><img src="./src/assets/img/galeria/web-moda.webp" width="1200" height="750" alt="Sitio web de una tienda de ropa con su colección y precios" /><figcaption>Ejemplo: tienda de ropa</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="app"><img src="./src/assets/img/galeria/app-campo.webp" width="1200" height="750" alt="App para técnicos con la agenda de visitas y el reporte de cada una" /><figcaption>Ejemplo: servicio técnico</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="medida"><img src="./src/assets/img/galeria/sistema-distribuidora.webp" width="1200" height="750" alt="Panel de pedidos e inventario para una distribuidora" /><figcaption>Ejemplo: distribuidora</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="web"><img src="./src/assets/img/galeria/web-restaurante.webp" width="1200" height="750" alt="Sitio web de un restaurante con carta y reservas" loading="lazy" /><figcaption>Ejemplo: restaurante</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="app"><img src="./src/assets/img/galeria/app-cafeteria.webp" width="1200" height="750" alt="App de pedidos y sellos de fidelidad para una cafetería" loading="lazy" /><figcaption>Ejemplo: cafetería</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="medida"><img src="./src/assets/img/galeria/sistema-consultorio.webp" width="1200" height="750" alt="Agenda semanal de citas para un consultorio" loading="lazy" /><figcaption>Ejemplo: consultorio</figcaption></figure></li>
+                </ul>
               </div>
             </div>
+            <div class="gallery__row" role="region" aria-label="Ejemplos de proyectos, segunda fila" tabindex="0">
+              <div class="gallery__track">
+                <ul class="gallery__list">
+                  <li><figure class="piece" data-kind="app"><img src="./src/assets/img/galeria/app-gimnasio.webp" width="1200" height="750" alt="App de rutinas y reserva de clases para un gimnasio" loading="lazy" /><figcaption>Ejemplo: gimnasio</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="web"><img src="./src/assets/img/galeria/web-constructora.webp" width="1200" height="750" alt="Sitio corporativo de una constructora con sus servicios" loading="lazy" /><figcaption>Ejemplo: constructora</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="medida"><img src="./src/assets/img/galeria/sistema-educacion.webp" width="1200" height="750" alt="Plataforma de cursos y asistencia para una academia" loading="lazy" /><figcaption>Ejemplo: academia</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="web"><img src="./src/assets/img/galeria/web-hotel.webp" width="1200" height="750" alt="Sitio web de un hotel con búsqueda de disponibilidad" loading="lazy" /><figcaption>Ejemplo: hotel</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="app"><img src="./src/assets/img/galeria/app-barberia.webp" width="1200" height="750" alt="App para agendar turnos en una barbería" loading="lazy" /><figcaption>Ejemplo: barbería</figcaption></figure></li>
+                  <li><figure class="piece" data-kind="medida"><img src="./src/assets/img/galeria/sistema-inmobiliaria.webp" width="1200" height="750" alt="Tablero de seguimiento de clientes para una inmobiliaria" loading="lazy" /><figcaption>Ejemplo: inmobiliaria</figcaption></figure></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="container gallery__controls">
+            <button class="control" type="button" data-gallery-toggle hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-pause" data-gallery-icon/></svg>
+              <span data-gallery-label>Pausar galería</span>
+            </button>
           </div>
         </div>
       </section>
 
+      <!-- ============ Facts ============ -->
+      <section class="section facts" aria-labelledby="facts-title">
+        <div class="container">
+          <h2 class="title" id="facts-title">Un solo equipo para todo tu proyecto</h2>
+          <dl class="facts__list">
+            <div class="fact" data-reveal>
+              <dt>3</dt>
+              <dd>tipos de producto: páginas web, apps móviles y software a la medida</dd>
+            </div>
+            <div class="fact" data-reveal>
+              <dt>iOS y Android</dt>
+              <dd>desde una sola base de código, con las mejoras al mismo tiempo</dd>
+            </div>
+            <div class="fact" data-reveal>
+              <dt>Cada semana</dt>
+              <dd>recibes una versión que puedes probar y ajustar a tiempo</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       <!-- ============ Servicios ============ -->
-      <section class="section solutions" id="servicios" aria-labelledby="servicios-title">
+      <section class="section services" id="servicios" aria-labelledby="servicios-title">
         <div class="container">
           <header class="section-head">
-            <h2 id="servicios-title">Todo lo que tu proyecto digital necesita, con un solo equipo</h2>
+            <h2 class="title" id="servicios-title">Qué construimos</h2>
             <p>
               Desde tu primera página web hasta una plataforma completa. Puedes empezar
               por una pieza y sumar las demás cuando las necesites: como las construye el
@@ -316,70 +237,116 @@
             </p>
           </header>
 
-          <div class="solutions__grid">
-            <article class="solution">
-              <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
-              <h3>Páginas web y landing pages</h3>
-              <p>
-                Sitios corporativos, catálogos, plataformas web y landing pages que
-                cargan rápido, se ven impecables en cualquier pantalla y convierten
-                visitas en clientes.
-              </p>
-              <ul class="checklist">
-                <li>Diseño a la medida de tu marca, no plantillas genéricas.</li>
-                <li>Formularios, WhatsApp y pagos conectados desde el primer día.</li>
-                <li>Preparadas para aparecer en Google y medir resultados.</li>
-              </ul>
-              <a class="link" href="#contacto" data-service="web">Cotizar mi página web</a>
+          <div class="services__grid">
+            <article class="service" data-reveal data-spotlight>
+              <img class="service__media" src="./src/assets/img/galeria/servicio-web.webp" width="1200" height="750" alt="El mismo sitio web de una tienda de plantas visto en computador y en celular" loading="lazy" />
+              <div class="service__body">
+                <h3>Páginas web y landing pages</h3>
+                <p>
+                  Sitios corporativos, catálogos, plataformas web y landing pages que
+                  cargan rápido, se ven impecables en cualquier pantalla y convierten
+                  visitas en clientes.
+                </p>
+                <ul class="checklist">
+                  <li>Diseño a la medida de tu marca, no plantillas genéricas.</li>
+                  <li>Formularios, WhatsApp y pagos conectados desde el primer día.</li>
+                  <li>Preparadas para aparecer en Google y medir resultados.</li>
+                </ul>
+                <a class="link" href="#contacto" data-track="service_click" data-service="web">Cotizar mi página web</a>
+              </div>
             </article>
 
-            <article class="solution">
-              <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-              <h3>Aplicaciones móviles para iOS y Android</h3>
-              <p>
-                Apps rápidas y fáciles de usar, para tus clientes o para tu equipo de
-                trabajo. Las desarrollamos con una sola base de código para ambas
-                plataformas, lo que reduce costos y tiempos.
-              </p>
-              <ul class="checklist">
-                <li>Una app para iPhone y Android desde el mismo desarrollo.</li>
-                <li>Notificaciones, pagos, mapas y uso sin conexión cuando lo necesitas.</li>
-                <li>Publicación en App Store y Google Play incluida.</li>
-              </ul>
-              <a class="link" href="#contacto" data-service="app">Cotizar mi app</a>
+            <article class="service" data-reveal data-spotlight>
+              <img class="service__media" src="./src/assets/img/galeria/servicio-app.webp" width="1200" height="750" alt="Tres pantallas de una app móvil: pagos, seguimiento de una entrega y avisos" loading="lazy" />
+              <div class="service__body">
+                <h3>Aplicaciones móviles para iOS y Android</h3>
+                <p>
+                  Apps rápidas y fáciles de usar, para tus clientes o para tu equipo de
+                  trabajo. Las desarrollamos con una sola base de código para ambas
+                  plataformas, lo que reduce costos y tiempos.
+                </p>
+                <ul class="checklist">
+                  <li>Una app para iPhone y Android desde el mismo desarrollo.</li>
+                  <li>Notificaciones, pagos, mapas y uso sin conexión cuando lo necesitas.</li>
+                  <li>Publicación en App Store y Google Play incluida.</li>
+                </ul>
+                <a class="link" href="#contacto" data-track="service_click" data-service="app">Cotizar mi app</a>
+              </div>
             </article>
 
-            <article class="solution solution--featured">
-              <div class="solution__main">
-                <span class="solution__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+            <article class="service service--software" data-reveal data-spotlight>
+              <div class="service__body">
                 <h3>Software a la medida y sistemas</h3>
                 <p>
                   Cuando las hojas de cálculo y los programas genéricos ya no alcanzan,
                   construimos el sistema que se adapta a tu operación, y no al revés.
                 </p>
-                <a class="link" href="#contacto" data-service="medida">Contar mi proyecto</a>
+                <div class="capabilities">
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistemas y paneles</h4>
+                    <ul class="checklist">
+                      <li>Inventarios, pedidos, clientes y reportes en un solo lugar.</li>
+                      <li>Usuarios con permisos según su rol.</li>
+                    </ul>
+                  </div>
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-zap"/></svg>Automatizaciones e integraciones</h4>
+                    <ul class="checklist">
+                      <li>Tareas repetitivas que se hacen solas.</li>
+                      <li>Conexión con facturación, pagos, correo o WhatsApp.</li>
+                    </ul>
+                  </div>
+                  <div class="capability">
+                    <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"/></svg>Plataformas listas para adaptar</h4>
+                    <ul class="checklist">
+                      <li>Soluciones probadas, como gestión de turnos y reservas.</li>
+                      <li>Las ajustamos a tu negocio en días, no en meses.</li>
+                    </ul>
+                  </div>
+                </div>
+                <a class="link" href="#contacto" data-track="service_click" data-service="medida">Contar mi proyecto</a>
               </div>
 
-              <div class="solution__verticals">
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistemas y paneles</h4>
-                  <ul class="checklist">
-                    <li>Inventarios, pedidos, clientes y reportes en un solo lugar.</li>
-                    <li>Usuarios con permisos según su rol.</li>
-                  </ul>
+              <div class="service__panel">
+                <div class="panel__head">
+                  <p class="panel__title">Panel de operaciones</p>
+                  <span class="chip chip--neutral">Ejemplo</span>
                 </div>
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-zap"/></svg>Automatizaciones e integraciones</h4>
-                  <ul class="checklist">
-                    <li>Tareas repetitivas que se hacen solas.</li>
-                    <li>Conexión con facturación, pagos, correo o WhatsApp.</li>
-                  </ul>
-                </div>
-                <div class="vertical">
-                  <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"/></svg>Plataformas listas para adaptar</h4>
-                  <ul class="checklist">
-                    <li>Soluciones probadas, como gestión de turnos y reservas.</li>
-                    <li>Las ajustamos a tu negocio en días, no en meses.</li>
+
+                <dl class="panel__kpis">
+                  <div class="kpi">
+                    <dt>Pedidos de hoy</dt>
+                    <dd>131</dd>
+                  </div>
+                  <div class="kpi">
+                    <dt>Entregas a tiempo</dt>
+                    <dd>96 %</dd>
+                  </div>
+                </dl>
+
+                <figure class="chart" data-chart aria-label="Pedidos por día. El día con más pedidos es el viernes, con 131.">
+                  <figcaption class="chart__title">Pedidos por día</figcaption>
+                  <div class="chart__plot" data-chart-plot>
+                    <div class="chart__grid" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="chart__bars" data-chart-bars>
+                      <button type="button" class="chart__col" style="--i:0" data-tip="Lunes: 96 pedidos" aria-label="Lunes: 96 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:61.9%"></span></span><span class="chart__day" aria-hidden="true">Lun</span></button>
+                      <button type="button" class="chart__col" style="--i:1" data-tip="Martes: 104 pedidos" aria-label="Martes: 104 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:67.1%"></span></span><span class="chart__day" aria-hidden="true">Mar</span></button>
+                      <button type="button" class="chart__col" style="--i:2" data-tip="Miércoles: 99 pedidos" aria-label="Miércoles: 99 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:63.9%"></span></span><span class="chart__day" aria-hidden="true">Mié</span></button>
+                      <button type="button" class="chart__col" style="--i:3" data-tip="Jueves: 118 pedidos" aria-label="Jueves: 118 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:76.1%"></span></span><span class="chart__day" aria-hidden="true">Jue</span></button>
+                      <button type="button" class="chart__col is-today" style="--i:4" data-tip="Viernes (hoy): 131 pedidos" aria-label="Viernes, hoy: 131 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:84.5%"></span><span class="chart__value" aria-hidden="true" style="--h:84.5%">131</span></span><span class="chart__day" aria-hidden="true">Vie</span></button>
+                      <button type="button" class="chart__col" style="--i:5" data-tip="Sábado: 87 pedidos" aria-label="Sábado: 87 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:56.1%"></span></span><span class="chart__day" aria-hidden="true">Sáb</span></button>
+                      <button type="button" class="chart__col" style="--i:6" data-tip="Domingo: 52 pedidos" aria-label="Domingo: 52 pedidos"><span class="chart__bar-track"><span class="chart__bar" style="--h:33.5%"></span></span><span class="chart__day" aria-hidden="true">Dom</span></button>
+                    </div>
+                    <div class="chart__tooltip" aria-hidden="true" data-chart-tooltip hidden></div>
+                  </div>
+                </figure>
+
+                <div class="panel__list">
+                  <p class="panel__list-title">Automatizaciones de hoy</p>
+                  <ul>
+                    <li class="task"><span class="task__time">08:00</span><span>Reporte diario enviado a gerencia</span><span class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hecho</span></li>
+                    <li class="task"><span class="task__time">10:45</span><span>Facturas enviadas a 24 clientes</span><span class="chip chip--ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hecho</span></li>
+                    <li class="task" data-live-task><span class="task__time">14:00</span><span>Alerta de stock bajo en 3 productos</span><span class="chip chip--wait" data-live-chip><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span></li>
                   </ul>
                 </div>
               </div>
@@ -388,121 +355,131 @@
         </div>
       </section>
 
-      <!-- ============ Ejemplos ============ -->
+      <!-- ============ Ejemplos (carrusel) ============ -->
       <section class="section examples" id="ejemplos" aria-labelledby="ejemplos-title">
         <div class="container">
           <header class="section-head">
-            <h2 id="ejemplos-title">Lo que podemos construir para ti</h2>
+            <h2 class="title" id="ejemplos-title">De distintos sectores, hechos a la medida</h2>
             <p>
-              Seis escenarios de ejemplo, de sectores distintos. Cada proyecto empieza
-              por entender cómo funciona tu negocio.
+              Seis escenarios de ejemplo. Cada proyecto empieza por entender cómo
+              funciona tu negocio.
             </p>
           </header>
+        </div>
 
-          <div class="examples__grid">
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
+        <div data-carousel>
+          <ul class="carousel__track" data-carousel-track tabindex="0" aria-label="Escenarios de ejemplo">
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
+                <h3>Sitio corporativo para una constructora</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>Quien la buscaba en Google solo encontraba un perfil desactualizado.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Un sitio con portafolio de obras, formulario de cotización y presencia en búsquedas locales.</dd></div>
+                </dl>
               </div>
-              <h3>Sitio corporativo para una constructora</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>Quien la buscaba en Google solo encontraba un perfil desactualizado.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Un sitio con portafolio de obras, formulario de cotización y presencia en búsquedas locales.</dd></div>
-              </dl>
-            </article>
-
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
+              <img src="./src/assets/img/galeria/web-constructora.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Web</span>
+                <h3>Catálogo en línea para una marca de ropa</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>Vendía por redes sociales respondiendo precios y tallas uno por uno.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Un catálogo con filtros, carrito y pedido directo por WhatsApp.</dd></div>
+                </dl>
               </div>
-              <h3>Catálogo en línea para una marca de ropa</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>Vendía por redes sociales respondiendo precios y tallas uno por uno.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Un catálogo con filtros, carrito y pedido directo por WhatsApp.</dd></div>
-              </dl>
-            </article>
-
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-coffee"/></svg></span>
+              <img src="./src/assets/img/galeria/web-moda.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
+                <h3>App de pedidos y fidelización para una cafetería</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>Los clientes frecuentes no tenían un motivo especial para volver.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Una app para iOS y Android con pedidos para recoger, sellos digitales y notificaciones.</dd></div>
+                </dl>
               </div>
-              <h3>App de pedidos y fidelización para una cafetería</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>Los clientes frecuentes no tenían un motivo especial para volver.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Una app para iOS y Android con pedidos para recoger, sellos digitales y notificaciones.</dd></div>
-              </dl>
-            </article>
-
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+              <img src="./src/assets/img/galeria/app-cafeteria.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>App móvil</span>
+                <h3>App para técnicos en campo</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>Los reportes de cada visita llegaban en papel, días después.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Una app con formularios, fotos y firma del cliente que funciona sin conexión.</dd></div>
+                </dl>
               </div>
-              <h3>App para técnicos en campo</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>Los reportes de cada visita llegaban en papel, días después.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Una app con formularios, fotos y firma del cliente que funciona sin conexión.</dd></div>
-              </dl>
-            </article>
-
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <img src="./src/assets/img/galeria/app-campo.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
+                <h3>Turnos y reservas para barberías u hoteles</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>La agenda vivía entre mensajes de WhatsApp y un cuaderno.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Reservas en línea, recordatorios automáticos y un calendario por barbero o por habitación.</dd></div>
+                </dl>
               </div>
-              <h3>Turnos y reservas para barberías u hoteles</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>La agenda vivía entre mensajes de WhatsApp y un cuaderno.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Reservas en línea, recordatorios automáticos y un calendario por barbero o por habitación.</dd></div>
-              </dl>
-            </article>
-
-            <article class="example">
-              <div class="example__top">
-                <span class="example__icon" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
+              <img src="./src/assets/img/galeria/app-barberia.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+            <li class="case">
+              <div class="case__body">
                 <span class="chip chip--neutral"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Sistema</span>
+                <h3>Panel administrativo para una distribuidora</h3>
+                <dl>
+                  <div><dt>El reto</dt><dd>Pedidos, inventario y facturas vivían en archivos distintos.</dd></div>
+                  <div><dt>Lo que construimos</dt><dd>Un sistema web que los reúne, genera reportes solo y avisa cuando falta producto.</dd></div>
+                </dl>
               </div>
-              <h3>Panel administrativo para una distribuidora</h3>
-              <dl class="example__body">
-                <div><dt>El reto</dt><dd>Pedidos, inventario y facturas vivían en archivos distintos.</dd></div>
-                <div><dt>Lo que construimos</dt><dd>Un sistema web que los reúne, genera reportes solo y avisa cuando falta producto.</dd></div>
-              </dl>
-            </article>
+              <img src="./src/assets/img/galeria/sistema-distribuidora.webp" width="1200" height="750" alt="" loading="lazy" />
+            </li>
+          </ul>
+
+          <div class="container carousel__controls" data-carousel-controls hidden>
+            <div class="carousel__dots" data-carousel-dots></div>
+            <div class="carousel__arrows">
+              <button class="control" type="button" aria-label="Ejemplo anterior" data-carousel-prev>
+                <svg class="icon icon-prev" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <button class="control" type="button" aria-label="Ejemplo siguiente" data-carousel-next>
+                <svg class="icon icon-next" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ============ Proceso ============ -->
-      <section class="section process" id="proceso" aria-labelledby="proceso-title">
+      <section class="section process" id="proceso" aria-labelledby="proceso-title" data-process>
         <div class="container">
           <header class="section-head">
-            <h2 id="proceso-title">Un proceso corto, claro y sin sorpresas</h2>
+            <h2 class="title" id="proceso-title">Un proceso corto, claro y sin sorpresas</h2>
             <p>
               Sabes en qué etapa va tu proyecto, qué sigue y cuánto cuesta desde el
               principio.
             </p>
           </header>
 
+          <div class="steps__track" aria-hidden="true"><span class="steps__fill" data-progress-fill></span></div>
           <ol class="steps">
-            <li class="step">
+            <li class="step" data-reveal>
               <span class="step__num" aria-hidden="true">1</span>
               <h3>Conversamos</h3>
               <p>Una llamada para entender tu negocio, a tus usuarios y qué necesitas construir.</p>
             </li>
-            <li class="step">
+            <li class="step" data-reveal>
               <span class="step__num" aria-hidden="true">2</span>
               <h3>Te proponemos</h3>
               <p>Recibes una propuesta con alcance, etapas, plazos y precio. Sin letra pequeña.</p>
             </li>
-            <li class="step">
+            <li class="step" data-reveal>
               <span class="step__num" aria-hidden="true">3</span>
               <h3>Construimos contigo</h3>
               <p>Trabajamos en ciclos cortos y cada semana te mostramos una versión que puedes probar.</p>
             </li>
-            <li class="step">
+            <li class="step" data-reveal>
               <span class="step__num" aria-hidden="true">4</span>
               <h3>Lanzamos y acompañamos</h3>
               <p>Publicamos en la web o en las tiendas de apps, capacitamos a tu equipo y seguimos disponibles.</p>
@@ -510,15 +487,15 @@
           </ol>
 
           <div class="traits">
-            <div class="trait">
+            <div class="trait" data-reveal data-spotlight>
               <h3>Hablas con quien programa</h3>
               <p>Sin intermediarios. El equipo que escribe el código es el mismo que responde tus mensajes.</p>
             </div>
-            <div class="trait">
+            <div class="trait" data-reveal data-spotlight>
               <h3>Código limpio y documentado</h3>
               <p>Software fácil de mantener y ampliar, para que crecer no signifique empezar de cero.</p>
             </div>
-            <div class="trait">
+            <div class="trait" data-reveal data-spotlight>
               <h3>Tecnología actual, explicada simple</h3>
               <p>Usamos herramientas modernas y te explicamos cada decisión en lenguaje de negocio.</p>
             </div>
@@ -530,7 +507,7 @@
       <section class="section faq" id="preguntas" aria-labelledby="faq-title">
         <div class="container faq__grid">
           <header class="faq__intro">
-            <h2 id="faq-title">Preguntas frecuentes</h2>
+            <h2 class="title" id="faq-title">Preguntas frecuentes</h2>
             <p>
               Si tu duda no está aquí, escríbenos. Te respondemos en menos de un día
               hábil.
@@ -539,7 +516,7 @@
           </header>
 
           <div class="faq__list">
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Cuánto cuesta un proyecto?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -548,7 +525,7 @@
                 <p>Depende de qué necesitas construir. Después de la primera conversación te enviamos una propuesta con el alcance, las etapas y el precio, sin compromiso. Los proyectos grandes se dividen en etapas para que no tengas que invertir todo de una vez.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Cuánto tiempo tarda?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -557,7 +534,7 @@
                 <p>Una landing page suele estar lista en una a tres semanas. Los sitios completos, las apps y los sistemas se entregan por etapas: en la propuesta te damos un cronograma, y desde las primeras semanas ya puedes probar avances reales.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Hacen apps para iPhone y Android?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -566,7 +543,7 @@
                 <p>Sí. Desarrollamos apps multiplataforma: una sola base de código que funciona en iOS y Android. Así pagas un desarrollo en lugar de dos, y ambas versiones reciben las mejoras al mismo tiempo. También nos encargamos de publicarlas en App Store y Google Play.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Puedo empezar con algo pequeño?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -575,7 +552,7 @@
                 <p>Sí, y muchas veces es lo más recomendable. Puedes empezar con una landing page o con una primera versión que tenga solo lo esencial, validar con tus clientes y ampliar después sobre la misma base.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 No sé nada de tecnología. ¿Puedo trabajar con ustedes?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -584,7 +561,7 @@
                 <p>Claro. Tú nos cuentas cómo funciona tu negocio y qué quieres lograr; nosotros nos encargamos de la parte técnica y te explicamos cada decisión en términos simples. Al terminar, capacitamos a tu equipo.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Qué pasa si necesito cambios después del lanzamiento?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -593,7 +570,7 @@
                 <p>Seguimos disponibles. Ofrecemos planes de soporte y mejora continua, y los ajustes pequeños durante las primeras semanas están incluidos.</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary>
                 ¿Mis datos y los de mis clientes están seguros?
                 <svg class="icon icon--sm faq-item__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -608,87 +585,91 @@
 
       <!-- ============ CTA final + formulario ============ -->
       <section class="contact" id="contacto" aria-labelledby="contacto-title">
-        <div class="container contact__grid">
-          <div class="contact__copy">
-            <h2 id="contacto-title">Cuéntanos qué quieres construir</h2>
-            <p>
-              Pide una cotización o agenda una llamada inicial. Te respondemos en menos
-              de 24 horas con una propuesta concreta, no con un catálogo.
-            </p>
-            <ul class="contact__channels">
-              <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-                <span>WhatsApp: <span class="placeholder-text">número pendiente</span></span>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-                <span>Correo: <span class="placeholder-text">correo pendiente</span></span>
-              </li>
-            </ul>
-          </div>
+        <div class="container">
+          <h2 class="contact__title" id="contacto-title">Hablemos de tu proyecto.</h2>
+          <div class="contact__grid">
+            <div class="contact__copy">
+              <p>
+                Pide una cotización o agenda una llamada inicial. Te respondemos en menos
+                de 24 horas con una propuesta concreta, no con un catálogo.
+              </p>
+              <ul class="contact__channels">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                  <span>WhatsApp: <span class="placeholder-text" data-wa-placeholder>número pendiente</span><a class="link" href="#contacto" hidden data-whatsapp-link data-track="whatsapp_click" data-track-label="contacto">Escribir por WhatsApp</a></span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                  <span>Correo: <span class="placeholder-text">correo pendiente</span></span>
+                </li>
+              </ul>
+              <a class="btn btn--secondary" href="#contacto" hidden data-calendar-link data-track="calendar_click" data-track-label="contacto">Agendar llamada inicial</a>
+            </div>
 
-          <div class="contact__card">
-            <form class="form" novalidate data-contact-form>
-              <div class="form__row">
-                <div class="field" data-field="nombre">
-                  <label class="field__label" for="f-nombre">Nombre</label>
-                  <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre" />
-                  <p class="field__error" id="e-nombre"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+            <div class="contact__card">
+              <form class="form" novalidate data-contact-form>
+                <div class="form__row">
+                  <div class="field" data-field="nombre">
+                    <label class="field__label" for="f-nombre">Nombre</label>
+                    <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre" />
+                    <p class="field__error" id="e-nombre"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+                  </div>
+                  <div class="field" data-field="negocio">
+                    <label class="field__label" for="f-negocio">Empresa o proyecto <span class="field__optional">(opcional)</span></label>
+                    <input class="field__control" id="f-negocio" name="negocio" type="text" autocomplete="organization" />
+                  </div>
                 </div>
-                <div class="field" data-field="negocio">
-                  <label class="field__label" for="f-negocio">Empresa o proyecto <span class="field__optional">(opcional)</span></label>
-                  <input class="field__control" id="f-negocio" name="negocio" type="text" autocomplete="organization" />
+
+                <div class="form__row">
+                  <div class="field" data-field="email">
+                    <label class="field__label" for="f-email">Correo electrónico</label>
+                    <input class="field__control" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" />
+                    <p class="field__error" id="e-email"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+                  </div>
+                  <div class="field" data-field="telefono">
+                    <label class="field__label" for="f-telefono">WhatsApp <span class="field__optional">(opcional)</span></label>
+                    <input class="field__control" id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-telefono" />
+                    <p class="field__error" id="e-telefono"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+                  </div>
                 </div>
-              </div>
 
-              <div class="form__row">
-                <div class="field" data-field="email">
-                  <label class="field__label" for="f-email">Correo electrónico</label>
-                  <input class="field__control" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" />
-                  <p class="field__error" id="e-email"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+                <div class="field" data-field="servicio">
+                  <label class="field__label" for="f-servicio">¿Qué necesitas?</label>
+                  <select class="field__control" id="f-servicio" name="servicio" required aria-describedby="e-servicio">
+                    <option value="">Elige una opción</option>
+                    <option value="web">Página web o landing page</option>
+                    <option value="app">Aplicación móvil</option>
+                    <option value="medida">Software a la medida o sistema</option>
+                    <option value="no-se">Aún no lo sé, quiero asesoría</option>
+                  </select>
+                  <p class="field__error" id="e-servicio"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
                 </div>
-                <div class="field" data-field="telefono">
-                  <label class="field__label" for="f-telefono">WhatsApp <span class="field__optional">(opcional)</span></label>
-                  <input class="field__control" id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-telefono" />
-                  <p class="field__error" id="e-telefono"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
+
+                <div class="field" data-field="mensaje">
+                  <label class="field__label" for="f-mensaje">Cuéntanos brevemente</label>
+                  <textarea class="field__control" id="f-mensaje" name="mensaje" rows="4" required aria-describedby="e-mensaje" placeholder="Ej.: Quiero una app para que mis clientes hagan pedidos y una web para mostrar el catálogo."></textarea>
+                  <p class="field__error" id="e-mensaje"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
                 </div>
+
+                <div class="form__alert" role="alert" data-form-alert hidden>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>
+                  <span>No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.</span>
+                </div>
+
+                <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                  <span data-submit-label>Enviar solicitud</span>
+                </button>
+                <p class="form__note">Usaremos tus datos solo para responder a esta solicitud.</p>
+              </form>
+
+              <div class="form-success" data-form-success hidden tabindex="-1">
+                <span class="form-success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                <h3>Solicitud enviada</h3>
+                <p>Gracias, <span data-success-name></span>. Te escribiremos en menos de 24 horas para coordinar los siguientes pasos.</p>
+                <button class="btn btn--secondary" type="button" data-form-reset>Enviar otra solicitud</button>
+                <a class="btn btn--primary" href="#contacto" hidden data-whatsapp-continue data-track="whatsapp_continue">Continuar por WhatsApp</a>
               </div>
-
-              <div class="field" data-field="servicio">
-                <label class="field__label" for="f-servicio">¿Qué necesitas?</label>
-                <select class="field__control" id="f-servicio" name="servicio" required aria-describedby="e-servicio">
-                  <option value="">Elige una opción</option>
-                  <option value="web">Página web o landing page</option>
-                  <option value="app">Aplicación móvil</option>
-                  <option value="medida">Software a la medida o sistema</option>
-                  <option value="no-se">Aún no lo sé, quiero asesoría</option>
-                </select>
-                <p class="field__error" id="e-servicio"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
-              </div>
-
-              <div class="field" data-field="mensaje">
-                <label class="field__label" for="f-mensaje">Cuéntanos brevemente</label>
-                <textarea class="field__control" id="f-mensaje" name="mensaje" rows="4" required aria-describedby="e-mensaje" placeholder="Ej.: Quiero una app para que mis clientes hagan pedidos y una web para mostrar el catálogo."></textarea>
-                <p class="field__error" id="e-mensaje"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-error-text></span></p>
-              </div>
-
-              <div class="form__alert" role="alert" data-form-alert hidden>
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>
-                <span>No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.</span>
-              </div>
-
-              <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit>
-                <span class="btn__spinner" aria-hidden="true"></span>
-                <span data-submit-label>Enviar solicitud</span>
-              </button>
-              <p class="form__note">Usaremos tus datos solo para responder a esta solicitud.</p>
-            </form>
-
-            <div class="form-success" data-form-success hidden tabindex="-1">
-              <span class="form-success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-              <h3>Solicitud enviada</h3>
-              <p>Gracias, <span data-success-name></span>. Te escribiremos en menos de 24 horas para coordinar los siguientes pasos.</p>
-              <button class="btn btn--secondary" type="button" data-form-reset>Enviar otra solicitud</button>
             </div>
           </div>
         </div>
@@ -702,30 +683,39 @@
           <div class="site-footer__about">
             <a class="brand" href="#inicio" aria-label="Innovatex, ir al inicio">
               <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="9" fill="#0f172a"/>
+                <rect width="32" height="32" rx="6"/>
                 <path d="M10 9.5v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
                 <path d="m15.5 12 7 8.5M22.5 12l-7 8.5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
               </svg>
               Innovatex
             </a>
-            <p>Desarrollo de páginas web, aplicaciones móviles y software a la medida para empresas y emprendedores de cualquier sector.</p>
+            <p class="site-footer__tagline">Web, móvil y software a la medida, con un solo equipo.</p>
           </div>
 
           <nav aria-label="Pie de página">
             <h2 class="site-footer__title">Navegación</h2>
             <ul class="site-footer__list">
               <li><a href="#servicios">Servicios</a></li>
-              <li><a href="#ejemplos">Web y móvil</a></li>
+              <li><a href="#ejemplos">Ejemplos</a></li>
               <li><a href="#proceso">Proceso</a></li>
               <li><a href="#preguntas">Preguntas frecuentes</a></li>
             </ul>
           </nav>
 
           <div>
+            <h2 class="site-footer__title">Servicios</h2>
+            <ul class="site-footer__list">
+              <li><a href="#contacto" data-track="service_click" data-service="web">Páginas web</a></li>
+              <li><a href="#contacto" data-track="service_click" data-service="app">Aplicaciones móviles</a></li>
+              <li><a href="#contacto" data-track="service_click" data-service="medida">Software a la medida</a></li>
+            </ul>
+          </div>
+
+          <div>
             <h2 class="site-footer__title">Contacto</h2>
             <ul class="site-footer__list">
               <li><a href="#contacto">Solicitar cotización</a></li>
-              <li>WhatsApp: <span class="placeholder-text">pendiente</span></li>
+              <li>WhatsApp: <span class="placeholder-text" data-wa-placeholder>pendiente</span> <a href="#contacto" hidden data-whatsapp-link data-track="whatsapp_click" data-track-label="pie">Escribir por WhatsApp</a></li>
               <li>Correo: <span class="placeholder-text">pendiente</span></li>
               <li>Ciudad: <span class="placeholder-text">pendiente</span></li>
             </ul>
@@ -738,5 +728,15 @@
         </div>
       </div>
     </footer>
+    <!-- ============ Acceso rápido: WhatsApp flotante (escritorio) y barra fija (móvil) ============ -->
+    <a class="wa-float" href="#contacto" hidden data-whatsapp-link data-track="whatsapp_click" data-track-label="flotante" aria-label="Escribir por WhatsApp">
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <div class="mobile-cta" data-mobile-cta>
+      <a class="btn btn--primary btn--lg btn--block" href="#contacto" data-track="cta_click" data-track-label="barra movil">Cotizar mi proyecto</a>
+      <a class="btn btn--secondary btn--lg" href="#contacto" hidden data-whatsapp-link data-track="whatsapp_click" data-track-label="barra movil">WhatsApp</a>
+    </div>
   </body>
 </html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: inventario para una distribuidora</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="dash.css">
+<style>
+  body { background: #2657d9; font-family: "Public Sans", sans-serif; color: #14192b; --side: #14213f; --side-ink: #e8edfb; --accent: #2657d9; --ground: #eef1f7; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 86px; border-bottom: 2px solid #c9d0de; }
+  .bars i { flex: 1; border-radius: 4px 4px 0 0; background: #2657d9; }
+  .days { display: flex; gap: 10px; font-size: 9.500px; color: #5c6577; font-weight: 700; padding-top: 5px; }
+  .days span { flex: 1; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">panel.tuempresa.com/inventario</span></div>
+    <div class="page">
+      <aside><strong>Distriandes</strong><span class="on">Resumen</span><span>Pedidos</span><span>Inventario</span><span>Clientes</span><span>Facturas</span><span>Reportes</span></aside>
+      <main>
+        <header><h1>Resumen de la semana</h1><span class="action">Nuevo pedido</span></header>
+        <div class="kpis">
+          <div class="panel"><span>Pedidos de hoy</span><b>131</b></div>
+          <div class="panel"><span>Por despachar</span><b>24</b></div>
+          <div class="panel"><span>Con stock bajo</span><b>3</b></div>
+        </div>
+        <div class="panel">
+          <h2>Pedidos por día</h2>
+          <div class="bars"><i style="height:62%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:80%"></i><i style="height:92%"></i><i style="height:56%"></i><i style="height:30%"></i></div>
+          <div class="days"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        </div>
+        <div class="panel">
+          <h2>Reponer pronto</h2>
+          <table>
+            <tr><td>Aceite vegetal 3 L</td><td>12 und</td><td><span class="tag bad">Crítico</span></td></tr>
+            <tr><td>Arroz bulto 25 kg</td><td>18 und</td><td><span class="tag warn">Bajo</span></td></tr>
+            <tr><td>Panela caja x 24</td><td>21 und</td><td><span class="tag warn">Bajo</span></td></tr>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: sitio de un hotel con reservas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #e8dfd0; font-family: "Work Sans", sans-serif; color: #fff; }
+  .page { height: 466px; position: relative; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 30px; font-size: 12px; font-weight: 600; }
+  .logo { font-family: "DM Serif Display", serif; font-size: 21px; }
+  nav ul { display: flex; gap: 22px; }
+  .nav-btn { padding: 8px 15px; border-radius: 99px; background: #fff; color: #1d3a4a; font-size: 11px; font-weight: 700; }
+  h1 { position: relative; margin: 34px auto 0; width: 440px; text-align: center; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 45px; line-height: 1.05; text-wrap: balance; text-shadow: 0 2px 18px rgb(0 0 0 / 0.25); }
+  .booking { position: absolute; left: 44px; right: 44px; bottom: 44px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: 18px; padding: 14px 16px 14px 22px; border-radius: 14px; background: #fff; color: #1d2f38; box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.4); }
+  .booking div span { display: block; font-size: 10px; font-weight: 600; color: #4d6873; }
+  .booking b { font-size: 13px; font-weight: 700; }
+  .go { padding: 12px 18px; border-radius: 9px; background: #1d5a4c; color: #fff; font-size: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">tuhotel.com/reservas</span></div>
+    <div class="page">
+      <svg class="scene" viewBox="0 0 688 466" preserveAspectRatio="xMidYMid slice">
+        <rect width="688" height="466" fill="#5e9fc4"/>
+        <circle cx="540" cy="208" r="54" fill="#f6d489"/>
+        <path d="M0 300 118 188l76 62 116-120 128 132 82-66 168 130v140H0Z" fill="#3f7a8f"/>
+        <path d="M310 130 272 170l22-6 16 18 20-20 22 8Z" fill="#eaf4f6"/>
+        <path d="M0 352 150 270l130 66 142-84 128 80 138-52v186H0Z" fill="#2c6150"/>
+        <path d="M0 404c140-46 250 8 372-14s210-44 316-12v88H0Z" fill="#1b4637"/>
+        <g fill="#12301f"><path d="m60 396 18-52 18 52ZM92 404l14-42 14 42ZM588 386l18-54 18 54ZM622 396l13-38 13 38Z"/></g>
+        <g><path d="M458 350h86v44h-86Z" fill="#f3e8d8"/><path d="m450 352 51-34 51 34Z" fill="#b8583a"/><path d="M470 364h16v16h-16zM516 364h16v16h-16z" fill="#f2b95a"/><path d="M494 368h14v26h-14Z" fill="#6b3a26"/></g>
+      </svg>
+      <nav><span class="logo">Hotel Mirador</span><ul><li>Habitaciones</li><li>Planes</li><li>Cómo llegar</li></ul><span class="nav-btn">Reservar</span></nav>
+      <h1>Despierta frente a la montaña</h1>
+      <div class="booking">
+        <div><span>Llegada</span><b>vie 14 mar</b></div>
+        <div><span>Salida</span><b>dom 16 mar</b></div>
+        <div><span>Huéspedes</span><b>2 adultos</b></div>
+        <span class="go">Ver disponibilidad</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

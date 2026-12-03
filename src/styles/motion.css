@@ -1,0 +1,262 @@
+/* ==========================================================
+   Motion & interaction layer
+   Everything here is decoration on top of a complete page:
+   - Entrance and reveal effects run only with JS and when motion is allowed.
+   - Pointer effects run only with a fine pointer (mouse, trackpad).
+   - base.css already shortens every transition for reduced motion.
+   ========================================================== */
+
+/* Links hidden until their destination is configured (see src/config.js).
+   Their class sets display, so the [hidden] attribute needs an explicit rule. */
+a[hidden] {
+  display: none;
+}
+
+/* ---------------- Scroll reveal ---------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* One rule for every revealed block; border-top-color serves the process steps. */
+  [data-reveal] {
+    transition:
+      opacity 640ms var(--ease-out) var(--d, 0ms),
+      transform 640ms var(--ease-out) var(--d, 0ms),
+      border-top-color 400ms ease;
+  }
+}
+
+/* ---------------- Hero title: word by word ---------------- */
+
+.split .word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split .word {
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 700ms var(--ease-out) calc(var(--w) * 70ms + 150ms),
+      transform 700ms var(--ease-out) calc(var(--w) * 70ms + 150ms);
+  }
+
+  .is-ready .split .word {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- Process: progress line ---------------- */
+
+.steps__track {
+  position: relative;
+  height: 2px;
+  margin-bottom: var(--sp-8);
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--c-line);
+}
+
+.steps__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-ink);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 1));
+}
+
+.step {
+  border-top-color: var(--c-line-strong);
+}
+
+.step.is-active {
+  border-top-color: var(--c-ink);
+}
+
+/* ---------------- Pointer effects (fine pointer only) ---------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Primary buttons follow the cursor a little. JS sets the `translate` property,
+     so it never collides with the press feedback (transform). */
+  .btn[data-magnetic] {
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      transform var(--dur-press) var(--ease-out),
+      translate 320ms var(--ease-out);
+  }
+
+  /* Spotlight: a soft light follows the cursor inside cards. */
+  [data-spotlight] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--sx, 50%) var(--sy, 50%),
+      color-mix(in srgb, var(--c-ink) 7%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+
+  /* Hero glow: a faint light that follows the cursor across the hero. */
+  [data-glow] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-glow]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      620px circle at var(--gx, 50%) var(--gy, 30%),
+      color-mix(in srgb, var(--c-chart) 10%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+/* ---------------- Live task in the dashboard ---------------- */
+
+@keyframes chip-in {
+  from { opacity: 0.3; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip.is-new {
+    animation: chip-in 420ms var(--ease-out);
+  }
+}
+
+/* ---------------- Theme switch: circular reveal ---------------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------------- Header: frosted once scrolled ---------------- */
+
+.site-header.is-scrolled {
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* Section in view (set by header.js) */
+.nav__link[aria-current="true"] {
+  text-decoration-color: currentColor;
+}
+
+.mobile-menu__link[aria-current="true"] {
+  color: var(--c-accent-text);
+}
+
+/* ---------------- Mobile: fixed action bar ---------------- */
+
+.mobile-cta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--gutter) calc(var(--sp-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--c-line);
+  background: var(--c-header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform 320ms var(--ease-drawer),
+    visibility 320ms;
+}
+
+.mobile-cta.is-visible {
+  transform: none;
+  visibility: visible;
+}
+
+.mobile-cta .btn--block {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 960px) {
+  .mobile-cta {
+    display: none;
+  }
+}
+
+/* ---------------- Desktop: floating WhatsApp ---------------- */
+
+.wa-float {
+  position: fixed;
+  right: var(--sp-6);
+  bottom: var(--sp-6);
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 52px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-full);
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.wa-float .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.wa-float:hover {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 960px) {
+  .wa-float {
+    display: inline-flex;
+  }
+}
+
+@keyframes wa-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-float:not([hidden]) {
+    animation: wa-in 500ms var(--ease-out) 900ms both;
+  }
+}

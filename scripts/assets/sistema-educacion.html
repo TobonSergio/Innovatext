@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: plataforma para una academia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="dash.css">
+<style>
+  body { background: #f08a9e; font-family: Lexend, sans-serif; color: #2a1822; --side: #4a1f38; --side-ink: #fbe9ef; --accent: #b02f5c; --ground: #faf2f4; }
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .course { background: #fff; border-radius: 12px; overflow: hidden; }
+  .course svg { width: 100%; height: 54px; }
+  .course > div:last-child { padding: 9px 11px 11px; }
+  .course b { display: block; font-size: 11.500px; font-weight: 700; }
+  .course span { font-size: 9.500px; color: #7d6270; }
+  .meter { height: 6px; border-radius: 3px; background: #f1e2e8; margin-top: 8px; }
+  .meter i { display: block; height: 100%; border-radius: 3px; background: #b02f5c; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">aula.tuacademia.com</span></div>
+    <div class="page">
+      <aside><strong>Aula Norte</strong><span class="on">Mis cursos</span><span>Estudiantes</span><span>Asistencia</span><span>Notas</span><span>Pagos</span><span>Mensajes</span></aside>
+      <main>
+        <header><h1>Cursos activos</h1><span class="action">Crear curso</span></header>
+        <div class="courses">
+          <div class="course"><svg viewBox="0 0 160 54" preserveAspectRatio="none"><rect width="160" height="54" fill="#ffd8a8"/><circle cx="36" cy="27" r="17" fill="#f08c3a"/><path d="m80 44 22-30 22 30Z" fill="#b02f5c"/></svg><div><b>Inglés B1</b><span>18 estudiantes</span><div class="meter"><i style="width:72%"></i></div></div></div>
+          <div class="course"><svg viewBox="0 0 160 54" preserveAspectRatio="none"><rect width="160" height="54" fill="#cfe0ff"/><rect x="24" y="12" width="32" height="32" rx="5" fill="#3d63c9"/><circle cx="104" cy="30" r="15" fill="#fff"/></svg><div><b>Excel práctico</b><span>24 estudiantes</span><div class="meter"><i style="width:45%"></i></div></div></div>
+          <div class="course"><svg viewBox="0 0 160 54" preserveAspectRatio="none"><rect width="160" height="54" fill="#cdeedb"/><path d="M0 40c30-34 54 14 84-10s50-14 76 4v20H0Z" fill="#228b5e"/></svg><div><b>Diseño básico</b><span>12 estudiantes</span><div class="meter"><i style="width:88%"></i></div></div></div>
+        </div>
+        <div class="panel">
+          <h2>Asistencia de hoy, Inglés B1</h2>
+          <table>
+            <tr><th>Estudiante</th><th>Asistencia</th><th>Nota actual</th><th>Estado</th></tr>
+            <tr><td>Valentina Ruiz</td><td>12 de 12</td><td>4,6</td><td><span class="tag ok">Presente</span></td></tr>
+            <tr><td>Mateo Herrera</td><td>11 de 12</td><td>4,1</td><td><span class="tag ok">Presente</span></td></tr>
+            <tr><td>Isabela Cano</td><td>9 de 12</td><td>3,4</td><td><span class="tag warn">Tarde</span></td></tr>
+            <tr><td>Samuel Ortega</td><td>7 de 12</td><td>2,9</td><td><span class="tag bad">Ausente</span></td></tr>
+            <tr><td>Luciana Prieto</td><td>12 de 12</td><td>4,8</td><td><span class="tag ok">Presente</span></td></tr>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: sitio de una constructora</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #25496f; font-family: Archivo, sans-serif; color: #15202b; }
+  .page { height: 466px; background: #fff; }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 30px; font-size: 12px; font-weight: 700; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
+  .logo i { width: 18px; height: 18px; background: #f2b300; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  nav ul { display: flex; gap: 22px; color: #44515e; }
+  .nav-btn { padding: 8px 14px; background: #15202b; color: #fff; border-radius: 4px; font-size: 11px; }
+  .hero { display: grid; grid-template-columns: 300px 1fr; height: 268px; background: #f2f4f6; }
+  .copy { padding: 34px 0 0 30px; display: grid; gap: 14px; align-content: start; justify-items: start; }
+  h1 { font-size: 36px; line-height: 1.02; letter-spacing: -0.02em; font-weight: 800; }
+  .copy p { font-size: 12.5px; line-height: 1.5; color: #52606d; max-width: 250px; }
+  .cta { padding: 10px 18px; border-radius: 4px; background: #f2b300; font-size: 12px; font-weight: 800; }
+  .hero svg { width: 100%; height: 268px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 0 30px; }
+  .row div { padding: 18px 16px 0 0; }
+  .row b { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .row span { font-size: 11.5px; color: #5c6975; line-height: 1.45; display: block; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">tuconstructora.com</span></div>
+    <div class="page">
+      <nav><span class="logo"><i></i>Andina Obras</span><ul><li>Proyectos</li><li>Servicios</li><li>Nosotros</li></ul><span class="nav-btn">Contacto</span></nav>
+      <div class="hero">
+        <div class="copy">
+          <h1>Construimos con fecha de entrega</h1>
+          <p>Vivienda, remodelaciones y locales comerciales, con avances que puedes seguir.</p>
+          <span class="cta">Cotizar mi obra</span>
+        </div>
+        <svg viewBox="0 0 388 268" preserveAspectRatio="xMidYMax slice">
+          <rect width="388" height="268" fill="#cfe0ee"/>
+          <circle cx="318" cy="58" r="26" fill="#f7d774"/>
+          <path d="M0 210 70 150l60 40 80-70 90 78 88-48v118H0Z" fill="#a9c4da"/>
+          <g fill="#2f5275"><rect x="60" y="96" width="86" height="172"/><rect x="236" y="140" width="104" height="128"/></g>
+          <g fill="#f4f7fa"><path d="M72 112h16v18H72zM100 112h16v18h-16zM128 112h8v18h-8zM72 144h16v18H72zM100 144h16v18h-16zM72 176h16v18H72zM100 176h16v18h-16zM72 208h16v18H72zM100 208h16v18h-16zM250 158h20v16h-20zM280 158h20v16h-20zM310 158h18v16h-18zM250 190h20v16h-20zM280 190h20v16h-20zM310 190h18v16h-18z"/></g>
+          <g fill="#e8eef3"><rect x="158" y="176" width="66" height="92"/></g>
+          <g stroke="#b9c8d6" stroke-width="3"><path d="M158 198h66M158 222h66M158 246h66M180 176v92M202 176v92"/></g>
+          <g stroke="#f2b300" stroke-width="5" fill="none"><path d="M192 176V44M192 46h118M192 46h-34M192 66l44-20M192 66l-24-20"/></g>
+          <path d="M290 48v52" stroke="#15202b" stroke-width="1.5"/><rect x="278" y="100" width="24" height="16" fill="#c4553a"/>
+          <rect y="258" width="388" height="10" fill="#15202b"/>
+        </svg>
+      </div>
+      <div class="row">
+        <div><b>Vivienda</b><span>Casas y apartamentos desde los planos hasta las llaves.</span></div>
+        <div><b>Remodelaciones</b><span>Cocinas, baños y fachadas con presupuesto claro.</span></div>
+        <div><b>Locales</b><span>Adecuación de espacios comerciales y oficinas.</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

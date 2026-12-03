@@ -23,7 +23,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
-  font-feature-settings: "cv11", "ss01";
+  caret-color: var(--c-accent-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -39,9 +39,9 @@ h4 {
   margin: 0;
   color: var(--c-ink);
   font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-snug);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -54,6 +54,10 @@ ul,
 ol {
   margin: 0;
   padding: 0;
+}
+
+figure {
+  margin: 0;
 }
 
 img,
@@ -84,8 +88,16 @@ button {
 }
 
 ::selection {
-  background: var(--c-accent-soft);
-  color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+/* While the theme switches, everything changes at once (no staggered fades). */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* ---- Layout primitives ---- */
@@ -103,13 +115,17 @@ button {
 
 .section-head {
   display: grid;
-  gap: var(--sp-4);
-  max-width: 44rem;
+  gap: var(--sp-5);
+  max-width: 46rem;
   margin-bottom: var(--sp-12);
 }
 
-.section-head h2 {
+/* Large, light lettering carries every section title */
+.title {
   font-size: var(--fs-2xl);
+  font-weight: var(--fw-light);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .section-head p {
@@ -152,8 +168,8 @@ button {
   z-index: 100;
   padding: var(--sp-2) var(--sp-4);
   background: var(--c-ink);
-  color: var(--c-surface);
-  border-radius: var(--r-sm);
+  color: var(--c-bg);
+  border-radius: var(--r-xs);
   text-decoration: none;
   font-weight: var(--fw-medium);
 }

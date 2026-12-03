@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: app de pedidos para cafetería</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #7a4a2e; font-family: Nunito, sans-serif; color: #2b1a10; }
+  .left  { left: 135px; top: 24px; transform: rotate(-5deg); }
+  .right { left: 420px; top: 32px; transform: rotate(5deg); }
+  .phone__screen { background: #fbf5ec; }
+  .wrap { padding: 6px 14px 0; display: grid; gap: 10px; }
+  h1 { font-size: 20px; font-weight: 900; line-height: 1.15; }
+  .sub { font-size: 11px; font-weight: 700; color: #75594a; }
+  .card { background: #fff; border-radius: 16px; padding: 11px 12px; display: grid; gap: 8px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .steps i { height: 5px; border-radius: 3px; background: #c8642a; }
+  .steps i.off { background: #eaded0; }
+  .labels { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #75594a; }
+  .title { font-size: 12px; font-weight: 900; }
+  .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stamps i { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #d6bfa8; }
+  .stamps i.on { border: 0; background: #c8642a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9ZM16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3v3M13 3v3'/%3E%3C/svg%3E") center / 58% no-repeat; }
+  .item { display: grid; grid-template-columns: 46px 1fr 24px; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 9px; }
+  .item svg { width: 46px; height: 46px; border-radius: 12px; }
+  .item b { display: block; font-size: 11.5px; font-weight: 900; }
+  .item span { font-size: 10.5px; font-weight: 700; color: #75594a; }
+  .plus { width: 24px; height: 24px; border-radius: 50%; background: #2b1a10; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 800; line-height: 1; }
+  .button { display: flex; justify-content: space-between; padding: 13px 14px; border-radius: 14px; background: #a94f1c; color: #fff; font-size: 12px; font-weight: 900; }
+</style>
+</head>
+<body>
+  <div class="phone left">
+    <div class="phone__island"></div>
+    <div class="phone__screen">
+      <div class="phone__status"><span>8:14</span><svg viewBox="0 0 38 11"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="9" rx="1"/><rect x="18" y="1" width="17" height="9" rx="2.500"/></svg></div>
+      <div class="wrap">
+        <div><p class="sub">Hola, Laura</p><h1>Tu pedido está casi listo</h1></div>
+        <div class="card">
+          <div class="steps"><i></i><i></i><i class="off"></i></div>
+          <div class="labels"><span>Recibido</span><span>Preparando</span><span>Listo</span></div>
+        </div>
+        <div class="card">
+          <p class="title">Tus sellos: 6 de 8</p>
+          <div class="stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <p class="sub">Te faltan 2 para un café de la casa.</p>
+        </div>
+        <div class="item"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#f0e2cf"/><path d="M13 18h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7Z" fill="#c8642a"/><path d="M31 20h2a4 4 0 0 1 0 8h-2" stroke="#c8642a" stroke-width="2.500" fill="none"/></svg><div><b>Repetir mi pedido</b><span>Capuchino y pandebono</span></div><i class="plus">+</i></div>
+      </div>
+    </div>
+  </div>
+  <div class="phone right">
+    <div class="phone__island"></div>
+    <div class="phone__screen">
+      <div class="phone__status"><span>8:15</span><svg viewBox="0 0 38 11"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="9" rx="1"/><rect x="18" y="1" width="17" height="9" rx="2.500"/></svg></div>
+      <div class="wrap">
+        <div><h1>Para recoger</h1><p class="sub">Listo en 10 minutos</p></div>
+        <div class="item"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#e9d3bd"/><circle cx="23" cy="23" r="14" fill="#fff"/><circle cx="23" cy="23" r="10" fill="#b97a4e"/><path d="M23 17c6 3 4 9 0 12-4-3-6-9 0-12Z" fill="#f3dfc9"/></svg><div><b>Capuchino</b><span>$ 8.500</span></div><i class="plus">+</i></div>
+        <div class="item"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#dfe8d2"/><path d="M15 13h16l-3 22H18Z" fill="#7aa35a"/><path d="M16 19h14" stroke="#eef5e4" stroke-width="3"/><path d="m26 13 5-8" stroke="#2b1a10" stroke-width="2.500"/></svg><div><b>Té frío de limón</b><span>$ 7.000</span></div><i class="plus">+</i></div>
+        <div class="item"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#f6e3b4"/><ellipse cx="23" cy="26" rx="15" ry="11" fill="#d99a35"/><ellipse cx="23" cy="26" rx="6" ry="4" fill="#f6e3b4"/></svg><div><b>Pandebono</b><span>$ 3.000</span></div><i class="plus">+</i></div>
+        <div class="item"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#ecd0c6"/><path d="M9 32 23 12l14 20Z" fill="#8c3f2a"/><path d="M14 25h18" stroke="#f6e3d9" stroke-width="3"/></svg><div><b>Torta de chocolate</b><span>$ 9.000</span></div><i class="plus">+</i></div>
+        <div class="button"><span>Pagar pedido</span><span>$ 11.500</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

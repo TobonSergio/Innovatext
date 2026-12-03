@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servicio: páginas web en computador y celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #3b5bdb; font-family: Epilogue, sans-serif; color: #161a2e; }
+  .window { left: 60px; top: 56px; width: 590px; }
+  .page { height: 466px; background: #fdfcf8; padding: 0 28px; }
+  nav { display: flex; justify-content: space-between; align-items: center; height: 50px; font-size: 11px; font-weight: 700; }
+  nav strong { font-size: 16px; font-weight: 800; }
+  nav ul { display: flex; gap: 18px; }
+  h1 { font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; max-width: 330px; margin-top: 22px; }
+  p { font-size: 12.500px; color: #5a6078; max-width: 290px; margin: 14px 0; line-height: 1.5; }
+  .cta { display: inline-block; padding: 11px 20px; border-radius: 8px; background: #161a2e; color: #fff; font-size: 12px; font-weight: 700; }
+  .art { position: absolute; right: 24px; top: 108px; width: 220px; height: 220px; }
+  .phone { left: 566px; top: 126px; width: 188px; height: 400px; border-radius: 32px; transform: rotate(4deg); }
+  .phone__screen { background: #fdfcf8; border-radius: 25px; padding: 36px 14px 0; }
+  .phone__island { width: 56px; height: 16px; top: 16px; }
+  .phone h2 { font-size: 21px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; }
+  .phone .cta { display: block; text-align: center; margin-top: 12px; padding: 9px; font-size: 10.500px; }
+  .phone svg { width: 100%; height: 132px; margin-top: 14px; border-radius: 12px; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">tumarca.com</span></div>
+    <div class="page">
+      <nav><strong>Brote</strong><ul><li>Productos</li><li>Historia</li><li>Contacto</li></ul></nav>
+      <h1>Plantas que llegan a tu casa</h1>
+      <p>Elige, programa la entrega y recibe una guía de cuidado con cada pedido.</p>
+      <span class="cta">Ver catálogo</span>
+    </div>
+    <svg class="art" viewBox="0 0 220 220"><circle cx="110" cy="110" r="108" fill="#ffd9a0"/><path d="M74 150h72l-10 54H84Z" fill="#c85a3a"/><rect x="68" y="142" width="84" height="14" rx="5" fill="#a8432a"/><g fill="#2f7a52"><path d="M110 144C60 130 42 94 50 62c34 4 62 36 60 82Z"/><path d="M112 144c-6-54 18-92 52-106 12 40-8 90-52 106Z"/><path d="M110 144c-22-40-16-84 6-114 24 30 22 78-6 114Z" fill="#46a06c"/></g></svg>
+  </div>
+  <div class="phone">
+    <div class="phone__island"></div>
+    <div class="phone__screen">
+      <h2>Plantas que llegan a tu casa</h2>
+      <span class="cta">Ver catálogo</span>
+      <svg viewBox="0 0 150 132" preserveAspectRatio="xMidYMid slice"><rect width="150" height="132" fill="#ffd9a0"/><path d="M52 90h46l-7 36H59Z" fill="#c85a3a"/><g fill="#2f7a52"><path d="M75 90C42 80 30 56 36 34c22 2 40 24 39 56Z"/><path d="M76 90c-4-36 12-62 34-72 8 28-5 62-34 72Z"/></g></svg>
+    </div>
+  </div>
+</body>
+</html>
