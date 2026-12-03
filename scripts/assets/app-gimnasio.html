@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: app para un gimnasio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #c9f04b; font-family: Sora, sans-serif; color: #f4f7ef; }
+  .left  { left: 135px; top: 24px; transform: rotate(-5deg); }
+  .right { left: 420px; top: 32px; transform: rotate(5deg); }
+  .phone__screen { background: #14160f; }
+  .wrap { padding: 6px 14px 0; display: grid; gap: 9px; }
+  h1 { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .sub { font-size: 10px; font-weight: 600; color: #a0a791; }
+  .card { background: #22261a; border-radius: 15px; padding: 11px 12px; }
+  .ex { display: grid; grid-template-columns: 1fr 24px; align-items: center; gap: 8px; }
+  .ex b { display: block; font-size: 11px; font-weight: 700; }
+  .ex span { font-size: 10px; color: #a0a791; font-weight: 600; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #4b5238; }
+  .dot.on { border: 0; background: #c9f04b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314160f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 60% no-repeat; }
+  .ring { display: grid; place-items: center; position: relative; height: 142px; }
+  .ring svg { width: 134px; height: 134px; transform: rotate(-90deg); }
+  .ring div { position: absolute; text-align: center; }
+  .ring b { display: block; font-size: 28px; font-weight: 800; }
+  .ring span { font-size: 10px; color: #a0a791; font-weight: 600; }
+  .class { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 7px; }
+  .class i { font-style: normal; font-size: 11px; font-weight: 800; color: #c9f04b; }
+  .class b { display: block; font-size: 11px; }
+  .class span { white-space: nowrap; font-size: 9px; color: #a0a791; font-weight: 600; }
+  .pill { font-style: normal; white-space: nowrap; padding: 5px 7px; border-radius: 99px; background: #c9f04b; color: #14160f; font-size: 9.500px; font-weight: 800; }
+  .pill.ghost { background: transparent; color: #f4f7ef; box-shadow: inset 0 0 0 1.500px #4b5238; }
+  .button { padding: 12px; border-radius: 13px; background: #c9f04b; color: #14160f; text-align: center; font-size: 12px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="phone left">
+    <div class="phone__island"></div>
+    <div class="phone__screen">
+      <div class="phone__status"><span>6:02</span><svg viewBox="0 0 38 11"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="9" rx="1"/><rect x="18" y="1" width="17" height="9" rx="2.500"/></svg></div>
+      <div class="wrap">
+        <div><p class="sub">Martes</p><h1>Rutina de pierna</h1></div>
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c3121" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#c9f04b" stroke-width="12" stroke-linecap="round" stroke-dasharray="196 327"/></svg>
+          <div><b>3/5</b><span>ejercicios</span></div>
+        </div>
+        <div class="card ex"><div><b>Sentadilla</b><span>4 series de 10</span></div><i class="dot on"></i></div>
+        <div class="card ex"><div><b>Prensa</b><span>3 series de 12</span></div><i class="dot on"></i></div>
+        <div class="card ex"><div><b>Zancadas</b><span>3 series de 10</span></div><i class="dot"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="phone right">
+    <div class="phone__island"></div>
+    <div class="phone__screen">
+      <div class="phone__status"><span>6:03</span><svg viewBox="0 0 38 11"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="9" rx="1"/><rect x="18" y="1" width="17" height="9" rx="2.500"/></svg></div>
+      <div class="wrap">
+        <div><h1>Clases de hoy</h1><p class="sub">Reserva tu cupo</p></div>
+        <div class="card class"><i>07:00</i><div><b>Funcional</b><span>Marta, 4 cupos</span></div><em class="pill">Reservar</em></div>
+        <div class="card class"><i>12:30</i><div><b>Ciclismo</b><span>Diego, lleno</span></div><em class="pill ghost">En espera</em></div>
+        <div class="card class"><i>18:00</i><div><b>Fuerza</b><span>Sara, 7 cupos</span></div><em class="pill">Reservar</em></div>
+        <div class="card class"><i>19:30</i><div><b>Movilidad</b><span>Juan, 9 cupos</span></div><em class="pill">Reservar</em></div>
+        <div class="button">Ver toda la semana</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.204Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.340Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.475Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:31.628Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-25T22:20:31.778Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-11-25T22:20:31.915Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:32.065Z",
+        "reason": "Claude, measured rendered page 2026-11-25: sections ~117px, .appt 8px, mockup panel 20px, FAQ summaries 16px; chips are compact by design; phone rows 6px at 11px in aria-hidden miniature."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:20:32.232Z",
+        "reason": "Claude, tokens: h1 up to 61px and h2 up to 39px vs 16px body via clamp(), which the static scan does not resolve."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "src/styles/sections.css"
+        ],
+        "createdAt": "2026-11-25T22:20:40.356Z",
+        "reason": "user confirmed: said they preferred the previous design and asked to restore it as it was (2026-11-25); hero grid is part of it"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/app-campo.html"
+        ],
+        "createdAt": "2026-11-25T22:41:49.070Z",
+        "reason": "Claude: text of an illustrative phone screen exported to a WebP image (render template, not page text); the page will give the image alt text."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/app-campo.html"
+        ],
+        "createdAt": "2026-11-25T22:41:59.089Z",
+        "reason": "Claude: illustrative screen exported to a WebP image (render template, not page text or page layout); miniature type and nested panels are intentional."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "scripts/assets/app-campo.html"
+        ],
+        "createdAt": "2026-11-25T22:41:59.246Z",
+        "reason": "Claude: illustrative screen exported to a WebP image (render template, not page text or page layout); miniature type and nested panels are intentional."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/web-moda.html"
+        ],
+        "createdAt": "2026-11-25T22:41:59.421Z",
+        "reason": "Claude: illustrative screen exported to a WebP image (render template, not page text or page layout); miniature type and nested panels are intentional."
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/web-moda.html"
+        ],
+        "createdAt": "2026-11-25T22:41:59.544Z",
+        "reason": "Claude: illustrative screen exported to a WebP image (render template, not page text or page layout); miniature type and nested panels are intentional."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "scripts/assets/web-moda.html"
+        ],
+        "createdAt": "2026-11-25T22:41:59.692Z",
+        "reason": "Claude: illustrative screen exported to a WebP image (render template, not page text or page layout); miniature type and nested panels are intentional."
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/*.html"
+        ],
+        "createdAt": "2026-11-25T22:47:17.233Z",
+        "reason": "Claude: render templates exported to raster images (illustrative miniature screens, not page text or layout)."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "scripts/assets/*.html"
+        ],
+        "createdAt": "2026-11-25T22:47:17.409Z",
+        "reason": "Claude: render templates exported to raster images (illustrative miniature screens, not page text or layout)."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "scripts/assets/*.html"
+        ],
+        "createdAt": "2026-11-25T22:47:17.618Z",
+        "reason": "Claude: render templates exported to raster images (illustrative miniature screens, not page text or layout)."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "scripts/assets/*.html"
+        ],
+        "createdAt": "2026-11-25T22:47:17.796Z",
+        "reason": "Claude: render templates exported to raster images (illustrative miniature screens, not page text or layout)."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "scripts/assets/app-barberia.html"
+        ],
+        "createdAt": "2026-11-25T22:48:12.178Z",
+        "reason": "Claude: render template exported to a raster image; greyed struck-through time slots are a deliberate disabled state."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "scripts/assets/web-hotel.html"
+        ],
+        "createdAt": "2026-11-25T22:48:12.412Z",
+        "reason": "Claude: render template exported to a raster image; white text sits on an SVG landscape the static scan does not see."
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "scripts/assets/sistema-consultorio.html"
+        ],
+        "createdAt": "2026-11-25T22:48:12.611Z",
+        "reason": "Claude: render template exported to a raster image; font belongs to a fictional example brand, not Innovatex."
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "scripts/assets/web-restaurante.html"
+        ],
+        "createdAt": "2026-11-25T22:48:12.808Z",
+        "reason": "user confirmed: approved the flat drawn illustration style on the two sample images (2026-11-25)."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-25T22:58:56.148Z",
+        "reason": "user confirmed: approved the plan with a moving gallery (2026-11-25); it has a pause button, stops on hover and off screen, and is static under reduced motion."
+      }
+    ]
+  }
+}

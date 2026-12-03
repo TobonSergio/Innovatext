@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "assets": "node scripts/render-assets.mjs"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.1",
     "vite": "^6.4.6"
   }
 }

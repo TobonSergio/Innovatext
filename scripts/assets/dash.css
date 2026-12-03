@@ -1,0 +1,43 @@
+/* Shared layout for the example systems: sidebar + work area in a window.
+   Each template sets --side, --side-ink, --accent, --ground. */
+.page { display: grid; grid-template-columns: 138px 1fr; height: 466px; background: var(--ground); }
+
+aside { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: var(--side); color: var(--side-ink); font-size: 11.5px; font-weight: 600; }
+
+aside strong { font-size: 14px; font-weight: 800; padding: 0 8px 14px; }
+
+aside span { padding: 7px 8px; border-radius: 7px; opacity: 0.78; }
+
+aside span.on { background: rgb(255 255 255 / 0.16); opacity: 1; }
+
+main { min-width: 0; padding: 18px 20px 0; display: grid; align-content: start; gap: 13px; }
+
+header { display: flex; align-items: center; justify-content: space-between; }
+
+h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+
+.action { padding: 8px 13px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; }
+
+.panel { background: #fff; border-radius: 12px; padding: 13px 14px; }
+
+.panel h2 { font-size: 12px; font-weight: 800; margin-bottom: 9px; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.kpis .panel span { display: block; font-size: 10px; font-weight: 600; color: #566074; }
+
+.kpis .panel b { display: block; font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+
+th { text-align: left; font-size: 9.5px; color: #5c6577; font-weight: 700; padding-bottom: 6px; }
+
+td { padding: 7px 0; border-top: 1px solid #eceef2; font-weight: 600; }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 800; }
+
+.ok { background: #dcf3e8; color: #0b6a47; }
+
+.warn { background: #fdefd0; color: #855500; }
+
+.bad { background: #fde3e0; color: #a32218; }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: tienda de ropa</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<style>
+  body { background: #d4562a; font-family: Figtree, sans-serif; color: #231c17; }
+  .page { height: 466px; background: #f6efe3; padding: 0 30px; }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 54px; border-bottom: 1px solid #ddd2c0; font-size: 12px; font-weight: 600; }
+  .logo { font-family: Gloock, serif; font-size: 23px; letter-spacing: -0.01em; }
+  nav ul { display: flex; gap: 22px; }
+  .bag { padding: 6px 13px; border-radius: 99px; background: #231c17; color: #f6efe3; font-size: 11px; }
+  .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 22px 0 18px; }
+  h1 { font-family: Gloock, serif; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -0.015em; max-width: 360px; }
+  .intro div { display: grid; gap: 12px; justify-items: end; text-align: right; }
+  .intro p { font-size: 12.5px; line-height: 1.45; color: #5f5348; max-width: 190px; }
+  .cta { padding: 10px 20px; border-radius: 99px; background: #b8431c; color: #fff; font-size: 12px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { height: 190px; border-radius: 10px; display: grid; place-items: center; position: relative; }
+  .tile svg { width: 150px; height: 164px; filter: drop-shadow(0 10px 10px rgb(35 28 23 / 0.18)); }
+  .new { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 99px; background: #f6efe3; font-size: 10px; font-weight: 700; }
+  .meta { display: flex; justify-content: space-between; padding-top: 9px; font-size: 12px; font-weight: 600; }
+  .meta b { font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">tutienda.com/coleccion</span></div>
+    <div class="page">
+      <nav>
+        <span class="logo">Marea Clara</span>
+        <ul><li>Mujer</li><li>Hombre</li><li>Accesorios</li></ul>
+        <span class="bag">Bolsa (2)</span>
+      </nav>
+
+      <div class="intro">
+        <h1>Lino fresco para días de calor</h1>
+        <div>
+          <p>Prendas ligeras en colores de tierra, en tallas de la XS a la XL.</p>
+          <span class="cta">Ver colección</span>
+        </div>
+      </div>
+
+      <ul class="grid">
+        <li>
+          <div class="tile" style="background:#9db0a0">
+            <span class="new">Nuevo</span>
+            <!-- Camisa -->
+            <svg viewBox="0 0 150 164">
+              <path fill="#f4ead8" d="M52 14 28 24 6 70l22 11 10-18v89h74V63l10 18 22-11-22-46-24-10c-4 8-12 12-23 12S56 22 52 14Z"/>
+              <path fill="#e3d4ba" d="M52 14c4 8 12 12 23 12s19-4 23-12l6 3-17 24-12-13-12 13-17-24Z"/>
+              <path stroke="#c9b697" stroke-width="1.6" fill="none" d="M75 28v124M38 63V45M112 63V45M9 64l22 11M141 64l-22 11"/>
+              <rect x="84" y="58" width="19" height="21" rx="2" fill="none" stroke="#c9b697" stroke-width="1.6"/>
+              <g fill="#8a7458"><circle cx="75" cy="52" r="2.3"/><circle cx="75" cy="74" r="2.3"/><circle cx="75" cy="96" r="2.3"/><circle cx="75" cy="118" r="2.3"/><circle cx="75" cy="140" r="2.3"/></g>
+            </svg>
+          </div>
+          <div class="meta"><span>Camisa Brisa</span><b>$ 139.000</b></div>
+        </li>
+        <li>
+          <div class="tile" style="background:#e8b84b">
+            <!-- Pantalón -->
+            <svg viewBox="0 0 150 164">
+              <path fill="#8c4a2f" d="M45 8h60l14 150H88L75 62 62 158H31Z"/>
+              <path fill="#743b24" d="M45 8h60l1.200 13H43.800Z"/>
+              <path stroke="#b87355" stroke-width="1.6" fill="none" d="M75 21v41M48 22c0 14-5 22-8 25M102 22c0 14 5 22 8 25M33 148l30 .500M117 148l-30 .500"/>
+              <path stroke="#f1dfc4" stroke-width="2.400" fill="none" stroke-linecap="round" d="M71 20c-3 8-8 13-10 20M79 20c2 9 6 12 6 22"/>
+            </svg>
+          </div>
+          <div class="meta"><span>Pantalón Arena</span><b>$ 169.000</b></div>
+        </li>
+        <li>
+          <div class="tile" style="background:#31483f">
+            <!-- Bolso tejido -->
+            <svg viewBox="0 0 150 164">
+              <path fill="none" stroke="#b9854a" stroke-width="7" stroke-linecap="round" d="M48 72C46 24 104 24 102 72"/>
+              <path fill="#dcae6b" d="M22 66h106l-13 82c-1 6-5 9-11 9H46c-6 0-10-3-11-9Z"/>
+              <path stroke="#b9854a" stroke-width="2" fill="none" d="M25 84h100M28 102h94M31 120h88M34 138h82M44 66l5 91M64 66l2 91M86 66l-2 91M106 66l-5 91"/>
+              <rect x="20" y="62" width="110" height="10" rx="5" fill="#c9985a"/>
+            </svg>
+          </div>
+          <div class="meta"><span>Bolso Palma</span><b>$ 98.000</b></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

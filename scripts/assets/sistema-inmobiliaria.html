@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplo: seguimiento comercial para una inmobiliaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="dash.css">
+<style>
+  body { background: #d8c49a; font-family: Figtree, sans-serif; color: #231f17; --side: #2c2a24; --side-ink: #f3ecdc; --accent: #8a5a14; --ground: #f5f1e8; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .col { display: grid; align-content: start; gap: 8px; }
+  .col h2 { display: flex; justify-content: space-between; font-size: 10.500px; font-weight: 800; padding-bottom: 6px; border-bottom: 3px solid var(--c); }
+  .lead { background: #fff; border-radius: 10px; overflow: hidden; }
+  .lead svg { width: 100%; height: 48px; }
+  .lead div { padding: 7px 8px 9px; }
+  .lead b { display: block; font-size: 10.500px; font-weight: 800; line-height: 1.25; }
+  .lead span { display: block; font-size: 9.500px; font-weight: 600; color: #756d5c; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="window__bar"><i></i><i></i><i></i><span class="window__url">crm.tuinmobiliaria.com</span></div>
+    <div class="page">
+      <aside><strong>Casa Norte</strong><span class="on">Interesados</span><span>Inmuebles</span><span>Visitas</span><span>Contratos</span><span>Reportes</span></aside>
+      <main>
+        <header><h1>Seguimiento de clientes</h1><span class="action">Nuevo inmueble</span></header>
+        <div class="board">
+          <div class="col" style="--c:#5276c9"><h2><span>Nuevo</span><span>3</span></h2>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#cfdcf4"/><path d="M20 48V24l18-14 18 14v24ZM60 48V18h22v30Z" fill="#5276c9"/></svg><div><b>Apto 2 alcobas</b><span>Carolina M.</span></div></div>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#e8dcc4"/><path d="M14 48V22l36-14 36 14v26Z" fill="#b98a3c"/></svg><div><b>Casa campestre</b><span>Andrés P.</span></div></div>
+          </div>
+          <div class="col" style="--c:#c9902c"><h2><span>Visita</span><span>2</span></h2>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#d6e8d6"/><path d="M26 48V12h20v36ZM52 48V22h24v26Z" fill="#4c8a5a"/></svg><div><b>Local en centro</b><span>Sábado 10:00</span></div></div>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#cfdcf4"/><path d="M30 48V8h40v40Z" fill="#6c5aa8"/></svg><div><b>Apartaestudio</b><span>Lunes 17:30</span></div></div>
+          </div>
+          <div class="col" style="--c:#a3507a"><h2><span>Propuesta</span><span>1</span></h2>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#f2d7e2"/><path d="M18 48V26l22-16 22 16v22ZM66 48V30h16v18Z" fill="#a3507a"/></svg><div><b>Casa 3 alcobas</b><span>En revisión</span></div></div>
+          </div>
+          <div class="col" style="--c:#3d8a62"><h2><span>Cerrado</span><span>2</span></h2>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#d6e8d6"/><path d="M22 48V14h56v34Z" fill="#3d8a62"/></svg><div><b>Oficina 40 m²</b><span>Contrato firmado</span></div></div>
+            <div class="lead"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><rect width="100" height="48" fill="#e8dcc4"/><path d="M26 48V24l24-16 24 16v24Z" fill="#8a5a14"/></svg><div><b>Lote urbano</b><span>Contrato firmado</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
