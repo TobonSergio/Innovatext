@@ -3,7 +3,7 @@
  * en móvil. Todo depende de src/config.js; sin datos, los elementos quedan
  * ocultos y el texto "pendiente" se mantiene.
  */
-import { WHATSAPP_NUMBER, CALENDAR_URL } from "../config.js";
+import { WHATSAPP_NUMBER, CALENDAR_URL, CONTACT_EMAIL } from "../config.js";
 
 export function whatsappUrl(text = "") {
   if (!WHATSAPP_NUMBER) return null;
@@ -21,6 +21,14 @@ export function initContactLinks() {
       link.hidden = false;
     });
     document.querySelectorAll("[data-wa-placeholder]").forEach((el) => (el.hidden = true));
+  }
+
+  if (CONTACT_EMAIL) {
+    document.querySelectorAll("[data-email-link]").forEach((link) => {
+      link.href = `mailto:${CONTACT_EMAIL}`;
+      link.hidden = false;
+    });
+    document.querySelectorAll("[data-email-placeholder]").forEach((el) => (el.hidden = true));
   }
 
   const calendar = document.querySelector("[data-calendar-link]");
