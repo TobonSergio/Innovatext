@@ -7,7 +7,7 @@
 
 // URL que recibe la solicitud del formulario por POST con JSON
 // (API propia, Formspree, Web3Forms, función serverless, etc.).
-export const CONTACT_ENDPOINT = null;
+export const CONTACT_ENDPOINT = "https://formspree.io/f/xaejynja";
 
 // WhatsApp con código de país y solo dígitos, por ejemplo "573001234567".
 export const WHATSAPP_NUMBER = null;
