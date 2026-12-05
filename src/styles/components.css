@@ -518,6 +518,11 @@ select.field__control {
   color: var(--c-ink-3);
 }
 
+/* Etiqueta (Correo, WhatsApp, Ciudad) en su propia línea, valor debajo */
+.site-footer__label {
+  display: block;
+}
+
 .site-footer__list a {
   color: var(--c-ink-3);
   text-decoration: none;
