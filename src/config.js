@@ -13,7 +13,7 @@ export const CONTACT_ENDPOINT = "https://formspree.io/f/xaejynja";
 export const WHATSAPP_NUMBER = null;
 
 // Correo de contacto para las respuestas.
-export const CONTACT_EMAIL = "contacto@innovatexts.com";
+export const CONTACT_EMAIL = "innovatexts@gmail.com";
 
 // Enlace para agendar la llamada inicial (Calendly, Google Calendar, etc.).
 export const CALENDAR_URL = null;
